@@ -187,6 +187,8 @@ Once we have identified the correct species ID for our data (in this case, our I
 
 If we only provide a vector of gene names to `convert_id()`, it will return a table mapping our original IDs to the standard Ensembl format. If we also provide the raw data frame, it will return the data frame with Ensemble gene names substituted, automatically filtering out genes that cannot be mapped. 
 
+It is also important to note that some IDs map to several Ensembl IDs. The `convert_id()` function automatically removes duplicate mappings, keeping only the first occurrence of the original gene ID. However, if expression data is provided, the mapping with the highest variance among the data is kept when duplicates are present.
+
 ```{r conv_vector, eval=FALSE}
 head(rownames(hypoxia_reads))
 

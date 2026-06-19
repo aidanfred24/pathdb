@@ -17,6 +17,8 @@
 #'   the `min_cpm` threshold for a gene to be retained.
 #' @param rescale Logical. TRUE allows for rescaling if values are exceedingly
 #'   large.
+#' @param round_data Logical, default is TRUE. If TRUE, rounds values to nearest
+#' whole number.
 #'
 #' @returns The processed and transformed data matrix.
 #'
@@ -46,7 +48,8 @@ process_data <- function(data,
                          missing_value = "geneMedian",
                          min_cpm = 0.5,
                          n_min_samples = 1,
-                         rescale = FALSE) {
+                         rescale = FALSE,
+                         round_data = TRUE) {
 
     # Check for gene ids in data frame
     if (is.data.frame(data)) {
@@ -120,7 +123,9 @@ process_data <- function(data,
         }
     }
 
-    data <- round(data, 0)
+    if (round_data){
+        data <- round(data, 0)
+    }
     # Check if any columns have all zeros
     if (any(apply(data, 2, function(col) all(col == 0)))) {
         return(as.matrix(data))

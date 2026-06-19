@@ -9,7 +9,8 @@ process_data(
   missing_value = "geneMedian",
   min_cpm = 0.5,
   n_min_samples = 1,
-  rescale = FALSE
+  rescale = FALSE,
+  round_data = TRUE
 )
 }
 \arguments{
@@ -33,6 +34,9 @@ the \code{min_cpm} threshold for a gene to be retained.}
 
 \item{rescale}{Logical. TRUE allows for rescaling if values are exceedingly
 large.}
+
+\item{round_data}{Logical, default is TRUE. If TRUE, rounds values to nearest
+whole number.}
 }
 \value{
 The processed and transformed data matrix.
