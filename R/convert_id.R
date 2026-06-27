@@ -18,6 +18,7 @@
 #'      * WARNING: Not all species or genes have Entrez gene IDs available
 #'      * May take longer than Ensembl IDs
 #'      * Will likely have duplicate Entrez IDs
+#' @param conn Optional SQLite connection. If provided, reuse it; otherwise, connect/disconnect locally.
 #'
 #' @returns A data frame.
 #'   * If `data` is `NULL`: Returns a mapping table with original IDs and
@@ -64,7 +65,8 @@
 convert_id <- function(genes,
                        data = NULL,
                        species_id,
-                       id_type = "ens") {
+                       id_type = "ens",
+                       conn = NULL) {
     if (is.null(species_id)) {
         message("Please provide species ID")
         return(NULL)
@@ -94,8 +96,12 @@ convert_id <- function(genes,
                            paste(unique(cl_genes), collapse = "', '"),
                            "')")
 
-    conn_db <- connect_database(species_id = species_id)
-    on.exit(DBI::dbDisconnect(conn_db))
+    if (is.null(conn)) {
+        conn_db <- connect_database(species_id = species_id)
+        on.exit(DBI::dbDisconnect(conn_db))
+    } else {
+        conn_db <- conn
+    }
 
     query_statement <- paste0(
         "select id,ens,idType from mapping where id IN ",

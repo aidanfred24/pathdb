@@ -37,12 +37,17 @@
 get_genes <- function(species_id,
                       genes = NULL) {
 
+    conn <- connect_database(species_id = species_id)
+    on.exit(DBI::dbDisconnect(conn))
+
     gene_table <- get_table(species_id = species_id,
-                            table = "geneInfo")
+                            table = "geneInfo",
+                            conn = conn)
 
     if (!is.null(genes)) {
         genes <- convert_id(genes = genes,
-                            species_id = species_id)
+                            species_id = species_id,
+                            conn = conn)
 
         ix <- match(genes[, 2], gene_table$ensembl_gene_id)
 

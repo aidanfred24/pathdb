@@ -4,7 +4,7 @@
 \alias{path_filter}
 \title{Filter Pathway Information By Category}
 \usage{
-path_filter(species_id, genes = NULL, category = "GOBP")
+path_filter(species_id, genes = NULL, category = "GOBP", conn = NULL)
 }
 \arguments{
 \item{species_id}{Numeric. The ID of the species to search for.}
@@ -14,6 +14,8 @@ If \code{NULL} (default), pathways for all genes in the category are returned.}
 
 \item{category}{Character or character vector. The pathway category or categories
 to filter by (e.g., \code{"GOBP"}, \code{"KEGG"}, \code{"GOCC"}). Default is \code{"GOBP"}.}
+
+\item{conn}{Optional SQLite connection. If provided, reuse it; otherwise, connect/disconnect locally.}
 }
 \value{
 A data frame containing the pathway mapping information (such as

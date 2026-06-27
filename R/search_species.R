@@ -36,26 +36,20 @@ search_species <- function(query,
     if (!name_type %in% c(names(types), "all", "id")){
         stop("Invalid name type entered, see documentation")
     }
-    
+
     org <- suppressMessages(get_table())
 
     if (name_type == "id") {
         results <- dplyr::filter(org, id == query)
     } else if (name_type == "all") {
-        result_ind <- sapply(org[, unname(types)], function(x){
-            sapply(x, function(y){
-                grepl(toupper(query), toupper(y))
-                })
-            })
+        matched1 <- grepl(query, org[[types[1]]], ignore.case = TRUE)
+        matched2 <- grepl(query, org[[types[2]]], ignore.case = TRUE)
 
-        result_ind <- unname(result_ind[,1] | result_ind[,2])
-        results <- org[result_ind, ]
+        results <- org[matched1 | matched2, ]
     } else {
-        result_ind <- sapply(org[, unname(types[[name_type]])], function(x){
-            grepl(toupper(query), toupper(x))
-        })
+        matched <- grepl(query, org[[types[[name_type]]]], ignore.case = TRUE)
 
-        results <- org[result_ind, ]
+        results <- org[matched, ]
     }
 
     if (nrow(results) == 0) {

@@ -9,6 +9,7 @@
 #'   If `NULL` (default), pathways for all genes in the category are returned.
 #' @param category Character or character vector. The pathway category or categories
 #'   to filter by (e.g., `"GOBP"`, `"KEGG"`, `"GOCC"`). Default is `"GOBP"`.
+#' @param conn Optional SQLite connection. If provided, reuse it; otherwise, connect/disconnect locally.
 #'
 #' @returns A data frame containing the pathway mapping information (such as
 #'   gene, pathway ID, and description) for the specified categories and genes.
@@ -27,20 +28,25 @@
 #' )
 path_filter <- function(species_id,
                         genes = NULL,
-                        category = "GOBP") {
+                        category = "GOBP",
+                        conn = NULL) {
     # Check for species
     if (is.null(species_id)) {
         stop("species_id is required")
     }
 
     # Connect to database
-    conn <- connect_database(species_id = species_id)
-    on.exit(DBI::dbDisconnect(conn))
+    if (is.null(conn)) {
+        conn_use <- connect_database(species_id = species_id)
+        on.exit(DBI::dbDisconnect(conn_use))
+    } else {
+        conn_use <- conn
+    }
 
     # Convert genes if provided
     if (!is.null(genes)) {
         # Convert to ensembl IDs
-        gene_map <- convert_id(genes = genes, species_id = species_id)
+        gene_map <- convert_id(genes = genes, species_id = species_id, conn = conn_use)
 
         if (is.null(gene_map) || nrow(gene_map) == 0) {
             stop("Could not map any genes to Ensembl IDs.")
@@ -73,7 +79,7 @@ path_filter <- function(species_id,
     query <- paste0(query, ";")
 
     # Run query
-    path_map <- DBI::dbGetQuery(conn, statement = query)
+    path_map <- DBI::dbGetQuery(conn_use, statement = query)
 
     return(path_map)
 }

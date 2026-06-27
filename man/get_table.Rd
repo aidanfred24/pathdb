@@ -4,7 +4,7 @@
 \alias{get_table}
 \title{Get Table from Selected Database}
 \usage{
-get_table(species_id = NULL, table = NULL)
+get_table(species_id = NULL, table = NULL, conn = NULL)
 }
 \arguments{
 \item{species_id}{Numeric. The selected species ID.
@@ -13,6 +13,8 @@ If \code{NULL}, the function defaults to loading general organism info.}
 \item{table}{Character. The name of the table to retrieve (e.g., "geneInfo", "pathway").
 If \code{NULL}, defaults to "geneInfo" (if \code{species_id} is provided) or "orgInfo"
 (if \code{species_id} is \code{NULL}).}
+
+\item{conn}{Optional SQLite connection. If provided, reuse it; otherwise, connect/disconnect locally.}
 }
 \value{
 A data frame containing the data from the selected table.
@@ -23,8 +25,10 @@ Retrieves a specific table from the database for a selected species.
 \examples{
 \dontshow{if (interactive() && curl::has_internet()) withAutoprint(\{ # examplesIf}
 # Retrieve geneInfo table for Indian Cobra Species
-cobra_genes <- get_table(species_id = 99,
-                         table = "geneInfo")
+cobra_genes <- get_table(
+    species_id = 99,
+    table = "geneInfo"
+)
 
 # View table
 head(cobra_genes)

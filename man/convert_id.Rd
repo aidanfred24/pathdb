@@ -4,7 +4,7 @@
 \alias{convert_id}
 \title{Convert Gene IDs to Ensembl}
 \usage{
-convert_id(genes, data = NULL, species_id, id_type = "ens")
+convert_id(genes, data = NULL, species_id, id_type = "ens", conn = NULL)
 }
 \arguments{
 \item{genes}{A vector or character string of gene identifiers to convert.}
@@ -25,6 +25,8 @@ conversion results with the original data.}
 \item Will likely have duplicate Entrez IDs
 }
 }}
+
+\item{conn}{Optional SQLite connection. If provided, reuse it; otherwise, connect/disconnect locally.}
 }
 \value{
 A data frame.

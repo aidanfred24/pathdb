@@ -33,18 +33,20 @@ T2G_prep <- function(species_id = NULL,
                      category = "GOBP",
                      genes = NULL) {
 
+    conn <- connect_database(species_id = species_id)
+    on.exit(DBI::dbDisconnect(conn))
+
     # Query pathways
     path_map <- path_filter(species_id = species_id,
                             genes = genes,
-                            category = category)
+                            category = category,
+                            conn = conn)
 
     if (nrow(path_map) == 0) {
         warning("No pathways found for the given criteria")
         return(NULL)
     }
 
-    conn <- connect_database(species_id = species_id)
-    on.exit(DBI::dbDisconnect(conn))
     # Retrieve Pathway Info
     # Query unique pathway information
     pathway_ids <- unique(path_map$pathwayID)

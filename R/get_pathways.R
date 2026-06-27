@@ -39,18 +39,24 @@ get_pathways <- function(species_id,
                          genes = NULL,
                          category = "GOBP") {
 
+    conn <- connect_database(species_id = species_id)
+    on.exit(DBI::dbDisconnect(conn))
+
     path_map <- suppressMessages(
         path_filter(species_id = species_id,
                     genes = genes,
-                    category = category)
+                    category = category,
+                    conn = conn)
     )
 
     pathways <- get_table(species_id = species_id,
-                          table = "pathwayInfo")
+                          table = "pathwayInfo",
+                          conn = conn)
 
     if (!is.null(genes)) {
         genes <- convert_id(genes = genes,
-                            species_id = species_id)
+                            species_id = species_id,
+                            conn = conn)
 
         ix <- path_map$gene %in% genes[, 2]
 
