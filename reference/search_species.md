@@ -1,6 +1,8 @@
-# Search for Species by Name
+# Find a Species and Its Dataset Name
 
-Searches the organism database for species matching a query string.
+Finds species by name, dataset name, or NCBI taxonomy ID and returns
+their dataset names. The other pathdb functions identify a species by
+its dataset name.
 
 ## Usage
 
@@ -12,39 +14,83 @@ search_species(query, name_type = "all")
 
 - query:
 
-  Character. The species name, partial name, or ID to search for.
+  Character or number. A species name or the start of one, a dataset
+  name, or an NCBI taxonomy ID, e.g. `"Human"`, `"homo"`, `"hsapiens"`
+  or `9606`.
 
 - name_type:
 
-  Character. The type of name to search against. Options:
-
-  - `"all"`: Default. Searches both primary and academic names.
-
-  - `"academic"`: Scientific name. (note: not available for all species)
-
-  - `"primary"`: Primary name in database (common name or academic).
-
-  - `"id"`: Exact species ID match.
+  Character. The names to search: `"all"` (default: common name,
+  scientific name, dataset name and taxonomy ID), `"primary"` (common
+  name) or `"academic"` (scientific name). `"id"` (deprecated) finds a
+  species by its species ID of pathdb 0.1.0.
 
 ## Value
 
-A data frame containing information for all matching species. Throws an
-error if no species are found.
+A data frame with one row per species found, or `NULL` with a message if
+none is found:
+
+- dataset:
+
+  Dataset name, used by the other pathdb functions.
+
+- name:
+
+  Species name and genome version.
+
+- taxon_id:
+
+  NCBI taxonomy ID.
+
+- academicName:
+
+  Scientific name.
+
+- group:
+
+  Data source, e.g. ENSEMBL, EnsemblPlants, NCBI or STRINGv12.0.
+
+- id:
+
+  Only with release data113 (`options(pathdb.db_version = "data113")`):
+  the species ID of pathdb 0.1.0, so that code written for 0.1.0 still
+  runs. Species IDs are deprecated; see
+  [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md).
+
+## Details
+
+Names are matched in small or capital letters at the start of a word, so
+`"homo"` finds *Homo sapiens* but not *Trichomonas*. A number is matched
+against the NCBI taxonomy ID.
+
+A species is often available from several sources (Ensembl, NCBI,
+STRING-db), and a name can match several species. Rows whose name is
+exactly the search word are listed first; use the `name` and `group`
+columns to choose a row.
+
+Dataset names generally stay the same between database releases; the
+species IDs used by pathdb 0.1.0 do not (see
+[pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Examples
 
 ``` r
 if (FALSE) { # interactive() && curl::has_internet()
-# Search all names for "Human"
-search_species(query = "Human", name_type = "all")
+# Common name, in small or capital letters
+search_species("human")
+search_species("Mouse")
 
-# Search primary names for "Human"
-search_species(query = "Human", name_type = "primary")
+# Scientific name, or its first word
+search_species("Homo")
+search_species("arabidopsis thaliana")
 
-# Search academic names for "Homo sapiens"
-search_species(query = "Homo sapiens", name_type = "academic")
+# NCBI taxonomy ID
+search_species(9606)     # Human
+search_species("7955")   # Zebrafish
 
-# Search by species ID
-search_species(query = 96, name_type = "id")
+# Pick a row and use its dataset in the next steps
+dataset <- "hsapiens_gene_ensembl"
+# list_tables(dataset)
+# get_genes(dataset)
 }
 ```

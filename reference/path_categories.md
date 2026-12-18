@@ -1,31 +1,58 @@
-# Retrieve Pathway Categories
+# List the Pathway Categories of a Species
 
-Retrieves pathway category options (e.g. KEGG, GOBP, etc.) for a given
-species. May take longer for well-documented species (i.e. Human)
+Lists the pathway categories of a species, such as `"KEGG"`, `"GOBP"` or
+`"Curated.Reactome"`. Use these names in the `category` argument of
+[`get_pathways()`](https://aidanfred24.github.io/pathdb/reference/get_pathways.md)
+and
+[`T2G_prep()`](https://aidanfred24.github.io/pathdb/reference/T2G_prep.md).
+Names can differ between species and sources; STRING-db species, for
+example, use `"Reactome Pathways"`.
 
 ## Usage
 
 ``` r
-path_categories(species_id = NULL)
+path_categories(dataset = NULL, species_id = NULL)
 ```
 
 ## Arguments
 
+- dataset:
+
+  Character. Dataset name of the species from
+  [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
+  e.g. `"hsapiens_gene_ensembl"` (Human).
+
 - species_id:
 
-  Numeric. The ID of a desired species from database, found using
-  `srch_species()`
+  Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
+  `dataset` instead (see "Species IDs" in
+  [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
 
-Data frame of pathway categories for given species
+A data frame with one column, `category`, sorted alphabetically. Common
+names are `GOBP`, `GOMF` and `GOCC` (Gene Ontology biological process,
+molecular function and cellular component) and `KEGG`; other names have
+a prefix such as `Curated.`, `TF.Target.`, `miRNA.Target.` or `PPI.`.
+
+## See also
+
+Other pathways:
+[`T2G_prep()`](https://aidanfred24.github.io/pathdb/reference/T2G_prep.md),
+[`get_pathways()`](https://aidanfred24.github.io/pathdb/reference/get_pathways.md)
 
 ## Examples
 
 ``` r
 if (FALSE) { # interactive() && curl::has_internet()
-# Get pathway categories for species 99 (Indian Cobra)
-categories <- path_categories(species_id = 99)
+# Dataset name of Human, from search_species("Human")
+dataset <- "hsapiens_gene_ensembl"
+
+# Pathway categories of Human
+categories <- path_categories(dataset = dataset)
 head(categories)
+
+# The categories table has the same names and the size of each category
+head(get_table(dataset, "categories"))
 }
 ```

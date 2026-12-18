@@ -1,54 +1,94 @@
 # Get Gene Information
 
-Retrieves gene information (e.g., Ensembl IDs, positions) for a specific
-species, optionally filtered by a list of user-provided gene identifiers
-after converting to Ensembl IDs.
+Gives information on the genes of a species: all genes, or the genes in
+a list of IDs of any type.
 
 ## Usage
 
 ``` r
-get_genes(species_id, genes = NULL)
+get_genes(dataset = NULL, genes = NULL, species_id = NULL)
 ```
 
 ## Arguments
 
-- species_id:
+- dataset:
 
-  Numeric. The ID of the desired species.
+  Character. Dataset name of the species from
+  [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
+  e.g. `"hsapiens_gene_ensembl"` (Human).
 
 - genes:
 
-  A vector or list of gene identifiers to filter by. If `NULL`, returns
-  the full gene table.
+  Character vector of gene IDs of any type supported by
+  [`convert_id()`](https://aidanfred24.github.io/pathdb/reference/convert_id.md).
+  If `NULL` (default), all genes are returned.
+
+- species_id:
+
+  Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
+  `dataset` instead (see "Species IDs" in
+  [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
 
-A data frame containing gene information (from the `geneInfo` table). If
-`genes` are provided, the result is filtered to match the converted
-Ensembl IDs.
+A data frame from the `geneInfo` table, one row per gene. With `genes`,
+only the genes found are returned, in input order, and the input ID is
+added as the first column, `input_id`. Some columns are empty for some
+species:
+
+- ensembl_gene_id:
+
+  Ensembl gene ID, or the gene ID of the source database.
+
+- symbol, entrezgene_id:
+
+  Gene symbol and Entrez gene ID.
+
+- description:
+
+  Gene name.
+
+- gene_biotype:
+
+  Gene type, e.g. protein_coding or lncRNA.
+
+- chromosome_name, band, start_position:
+
+  Location.
+
+- genomeSpan, transcript_count, transcript_length, cds_length, FiveUTR,
+  ThreeUTR, nExons:
+
+  Gene structure.
+
+- percentage_gc_content:
+
+  GC content in percent.
+
+## See also
+
+Other genes and IDs:
+[`convert_id()`](https://aidanfred24.github.io/pathdb/reference/convert_id.md)
 
 ## Examples
 
 ``` r
 if (FALSE) { # interactive() && curl::has_internet()
-# CAUTION: The human database is very large, running these examples require
-# the download of the human database.
+# Dataset name of Human, from search_species("Human")
+dataset <- "hsapiens_gene_ensembl"
 
-# We have gene IDs that are not commonly recognized
+# The example data hypoxia_reads has gene symbols as row names
 head(rownames(hypoxia_reads))
 
-# Retrieve gene information for genes in our sample
-# Converts to Ensembl IDs first
-genes <- get_genes(species_id = 96,
+# Information on these genes. Any ID type works, because the IDs are
+# matched to Ensembl IDs first (see convert_id()). Column input_id shows
+# the ID you gave.
+genes <- get_genes(dataset = dataset,
                    genes = rownames(hypoxia_reads))
-
 head(genes)
 
-# Retrieve all genes for desired species
-all_genes <- get_genes(species_id = 96)
+# Information on all genes of Human
+all_genes <- get_genes(dataset = dataset)
 head(all_genes)
-
-# This is the same as running get_table(96, "geneInfo")
-all(get_genes(96) == get_table(96, "geneInfo"), na.rm = TRUE)
 }
 ```

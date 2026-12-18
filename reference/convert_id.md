@@ -1,95 +1,145 @@
-# Convert Gene IDs to Ensembl
+# Convert Gene IDs to Ensembl or Entrez IDs
 
-Queries the database to map user-provided gene identifiers to
-Ensembl/Entrez IDs. To ensure best matching and conversion, please
-verify that all gene identifiers have no whitespace and are at least 2
-characters long. Results are often more conservative of initial genes if
-data is provided, as duplicate removal is done by variance of each gene
-(highest variance is kept).
+Converts gene IDs (symbols, Entrez, RefSeq, UniProt and others) to
+Ensembl gene IDs, which the pathway tables use, or to Entrez gene IDs.
+To convert the row names of a table, also give the table in `data`.
 
 ## Usage
 
 ``` r
-convert_id(genes, data = NULL, species_id, id_type = "ens")
+convert_id(
+  genes,
+  data = NULL,
+  dataset = NULL,
+  id_type = "ens",
+  multiple_map = c("sum", "mean", "median", "max", "max_sd"),
+  keep_unmatched = TRUE,
+  species_id = NULL
+)
 ```
 
 ## Arguments
 
 - genes:
 
-  A vector or character string of gene identifiers to convert.
+  Character vector of gene IDs, e.g. `rownames(counts)`. Spaces at the
+  start and end and quotes are removed, text after a space, tab or comma
+  is ignored, and IDs shorter than two characters are left out.
 
 - data:
 
-  Optional data frame or matrix. If provided, the function attempts to
-  match `genes` to the row names or a column in `data` and merges the
-  conversion results with the original data.
+  Optional matrix or data frame with `genes` as row names or in a
+  column. If given, it is returned with the converted IDs.
 
-- species_id:
+- dataset:
 
-  Numeric. The ID of the species for the database connection.
+  Character. Dataset name of the species from
+  [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
+  e.g. `"hsapiens_gene_ensembl"` (Human).
 
 - id_type:
 
-  Character. The type of ID to convert to:
+  Character. `"ens"` (default) for Ensembl gene IDs or `"entrez"` for
+  Entrez gene IDs. Not all genes have an Entrez ID, and several genes
+  can share one.
 
-  - "ens" = Ensembl gene IDs (Default)
+- multiple_map:
 
-  - "entrez" = Entrez gene IDs
+  Character. How to combine the rows of `data` that match the same gene:
+  `"sum"` (default, e.g. transcript counts to gene counts), `"mean"`,
+  `"median"`, `"max"` (of each sample), or `"max_sd"` (keep only the row
+  with the highest standard deviation; nothing is added, so counts are
+  never counted twice). Missing values are ignored. Only used with
+  `data`.
 
-    - WARNING: Not all species or genes have Entrez gene IDs available
+- keep_unmatched:
 
-    - May take longer than Ensembl IDs
+  Logical. Only used with `data` and `id_type = "ens"`. `TRUE` (default)
+  keeps the rows whose ID cannot be converted, with their own ID (upper
+  case) as row name. Their reads still count in the normalization, as in
+  iDEP; they are in no pathway, so the enrichment ignores them. `FALSE`
+  removes them, so all row names are Ensembl IDs.
 
-    - Will likely have duplicate Entrez IDs
+- species_id:
+
+  Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
+  `dataset` instead (see "Species IDs" in
+  [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
 
-A data frame.
+A data frame, or `NULL` with a message if `dataset` is missing,
+`id_type` is invalid or no ID is found.
 
-- If `data` is `NULL`: Returns a mapping table with original IDs and IDs
-  of selected type.
+- Without `data`: one row per converted gene, in the order of `genes`,
+  with the columns `id` (input ID, upper case) and `ens` or
+  `entrezgene_id`.
 
-- If `data` is provided: Returns `data` merged with the IDs of selected
-  type. Returns `NULL` if `species_id` is missing or no matches are
-  found.
+- With `data`: `data` with Ensembl IDs as row names (`id_type = "ens"`)
+  or with an added column `entrez` (`id_type = "entrez"`). Rows that
+  cannot be converted keep their own ID (`keep_unmatched = TRUE`,
+  default) or are removed (`keep_unmatched = FALSE`, and always with
+  `id_type = "entrez"`).
 
-- Any whitespace found in original IDs will be removed.
+## Details
+
+- All ID types in the `mapping` table of the species can be converted;
+  `get_table(dataset, "idIndex")` lists them. Letter case is ignored.
+
+- Only the most common ID type in `genes` is used. IDs of other types
+  are reported in a message and left out.
+
+- If an ID matches several genes, one is kept. Without `data`, several
+  IDs can match the same gene and all are listed. With `data`, the rows
+  that match the same gene are combined into one with `multiple_map`, as
+  in iDEP.
+
+- A number can be an ID of several types (e.g. an Entrez ID and a
+  GeneCards ID); prefer IDs that are not plain numbers.
+
+## See also
+
+The example of
+[`get_DEG()`](https://aidanfred24.github.io/pathdb/reference/get_DEG.md)
+uses this function in the whole analysis of a data frame. As in iDEP,
+convert the IDs of read counts first, then clean them with
+[`process_data()`](https://aidanfred24.github.io/pathdb/reference/process_data.md).
+
+Other genes and IDs:
+[`get_genes()`](https://aidanfred24.github.io/pathdb/reference/get_genes.md)
+
+Other enrichment:
+[`T2G_prep()`](https://aidanfred24.github.io/pathdb/reference/T2G_prep.md),
+[`get_DEG()`](https://aidanfred24.github.io/pathdb/reference/get_DEG.md),
+[`process_data()`](https://aidanfred24.github.io/pathdb/reference/process_data.md)
 
 ## Examples
 
 ``` r
 if (FALSE) { # interactive() && curl::has_internet()
-# CAUTION: The human database is very large, running these examples require
-# the download of the human database.
+# Uses the Human database (about 1.2 GB download the first time)
 
-# View our experimental gene IDs
-head(rownames(hypoxia_reads))
+# Dataset name of Human, from search_species("Human")
+dataset <- "hsapiens_gene_ensembl"
 
-# Convert IDs to Ensembl format for further analysis
-ens_conv <- convert_id(genes = rownames(hypoxia_reads),
-                       species_id = 96)
+# Gene symbols to Ensembl gene IDs
+convert_id(genes = c("TP53", "BRCA1", "EGFR"), dataset = dataset)
 
-# Yields a conversion table for our genes
-head(ens_conv)
+# ... or to Entrez gene IDs
+convert_id(genes = c("TP53", "BRCA1", "EGFR"), dataset = dataset,
+           id_type = "entrez")
 
-# Can also convert to Entrez IDs, if needed
-entrez_conv <- convert_id(genes = rownames(hypoxia_reads),
-                          species_id = 96,
-                          id_type = "entrez")
+# Convert the row names (gene symbols) of the example data
+counts <- convert_id(genes = rownames(hypoxia_reads),
+                     data = hypoxia_reads,
+                     dataset = dataset)
+head(counts)
 
-# Yields a conversion table for our genes
-head(entrez_conv)
-
-# We want to automatically convert our IDs within our data
-ens_hypoxia <- convert_id(genes = rownames(hypoxia_reads),
-                          species_id = 96,
-                          data = hypoxia_reads)
-
-# Original data
-head(hypoxia_reads)
-
-# Converted data
-head(ens_hypoxia)
+# Genes that cannot be converted keep their own IDs;
+# keep_unmatched = FALSE removes them, so all row names are Ensembl IDs
+counts <- convert_id(genes = rownames(hypoxia_reads),
+                     data = hypoxia_reads,
+                     dataset = dataset,
+                     keep_unmatched = FALSE)
 }
 ```

@@ -1,9 +1,10 @@
 # pathdb
 
 **pathdb** is an R package designed to facilitate access to the South
-Dakota State University (SDSU) bioinformatics database (used in
-[iDEP](https://bioinformatics.sdstate.edu/idep/)) and perform essential
-data preparation tasks for gene expression analysis.
+Dakota State University (SDSU) bioinformatics database used in
+[iDEP](https://bioinformatics.sdstate.edu/idep/) and
+[ShinyGO](https://bioinformatics.sdstate.edu/go/), and to perform
+essential data preparation tasks for gene expression analysis.
 
 It allows users to seamlessly retrieve species-specific gene and pathway
 information and process RNA-Seq data for downstream analysis using
@@ -11,27 +12,32 @@ standard Bioconductor workflows.
 
 ## Installation
 
-You can install the development version of pathdb from GitHub:
-
 ``` r
 
+# From CRAN
+install.packages("pathdb")
+
+# Development version from GitHub, with the vignettes
 # install.packages("remotes")
-remotes::install_github("aidanfred24/pathdb")
+remotes::install_github("aidanfred24/pathdb", build_vignettes = TRUE)
 ```
 
 ## Core Features
 
-- **Centralized Database Access**: Connect directly to the SDSU
-  bioinformatics database to fetch comprehensive gene and pathway data.
+- **Centralized Database Access**: Fetch gene and pathway data for about
+  15,800 species. Each species database is downloaded the first time it
+  is used and kept for later use.
 - **Species Identification**: Quickly determine if your organism of
   interest is supported using various search queries (common names,
   scientific names).
 - **ID Standardization**: Convert gene identifiers into standard Ensembl
   formats to ensure compatibility with differential expression or
   pathway enrichment analysis tools.
-- **Data Pre-processing**: Clean and transform raw RNA-Seq count
-  matrices (e.g., handling missing values, filtering low counts, etc.)
-  for differential expression analysis.
+- **Data Pre-processing**: Clean raw RNA-Seq read counts (missing
+  values, low counts) for differential expression analysis.
+- **Enrichment Analysis**: Identify differentially expressed genes and
+  prepare pathway gene sets for enrichment analysis with standard
+  Bioconductor tools (DESeq2, clusterProfiler).
 
 ## Quick Overview
 
@@ -44,16 +50,15 @@ your species of interest:
 
 library(pathdb)
 
-# 1. Check if your species is supported
-species_info <- search_species(query = "Human", name_type = "primary")
-human_id <- species_info$id[1] # ID is 96
+# 1. Check if your species is supported and get its dataset name
+search_species("Human")
+dataset <- "hsapiens_gene_ensembl"   # Dataset for Human from Ensembl
 
 # 2. Standardize gene IDs in your expression data
-data(hypoxia_reads)
 clean_data <- convert_id(
   genes = rownames(hypoxia_reads),
   data = hypoxia_reads,
-  species_id = human_id
+  dataset = dataset
 )
 
 # 3. Process data for downstream analysis
@@ -61,11 +66,12 @@ processed_data <- process_data(
   data = clean_data,
   missing_value = "geneMedian",
   min_cpm = 0.5,
+  n_min_samples = 2
 )
 
 # 4. Retrieve pathways for your genes of interest
 pathways <- get_pathways(
-  species_id = human_id,
+  dataset = dataset,
   genes = rownames(processed_data),
   category = "GOBP"
 )
@@ -73,52 +79,71 @@ pathways <- get_pathways(
 
 ## Vignettes and Documentation
 
-For detailed, step-by-step tutorials on how to fully utilize `pathdb`,
+For detailed, step-by-step tutorials on how to fully utilize pathdb,
 please refer to the package vignettes:
 
 - **Database Access and Preparation**:
   [`vignette("data-access", package = "pathdb")`](https://aidanfred24.github.io/pathdb/articles/data-access.md)
 - **Pathway Enrichment Analysis**:
   [`vignette("path-enrichment", package = "pathdb")`](https://aidanfred24.github.io/pathdb/articles/path-enrichment.md)
+- **Code written for pathdb 0.1.0**: species IDs (`species_id = 96`) and
+  [`path_filter()`](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)
+  still work but are deprecated;
+  [`connect_database()`](https://aidanfred24.github.io/pathdb/reference/connect_database.md)
+  now takes a dataset name; see `?pathdb-deprecated` and `NEWS.md`.
 
 ## Requirements
 
 - R \>= 4.1.0
-- **Imports**: `DBI`, `dplyr`, `edgeR`, `R.utils`, `RSQLite`, `stats`,
-  `utils`, `tools`
+- **Imports**: `DBI`, `dplyr`, `R.utils`, `RSQLite`, `stats`, `utils`,
+  `tools`
+- **For enrichment analysis** (Bioconductor): `DESeq2`,
+  `clusterProfiler`
 
 # Package index
 
 ## All functions
 
 - [`T2G_prep()`](https://aidanfred24.github.io/pathdb/reference/T2G_prep.md)
-  : TERM2GENE Data Prep for iDEP Database
+  : Make Gene Sets for Enrichment Analysis
+- [`arabidopsis_genes`](https://aidanfred24.github.io/pathdb/reference/arabidopsis_genes.md)
+  : Example Data: A List of Arabidopsis Genes of Flavonoid Production
 - [`connect_database()`](https://aidanfred24.github.io/pathdb/reference/connect_database.md)
-  : Query Bioinformatics Database
+  : Connect to the Database of a Species
 - [`convert_id()`](https://aidanfred24.github.io/pathdb/reference/convert_id.md)
-  : Convert Gene IDs to Ensembl
+  : Convert Gene IDs to Ensembl or Entrez IDs
+- [`get_DEG()`](https://aidanfred24.github.io/pathdb/reference/get_DEG.md)
+  : Find Differentially Expressed Genes
 - [`get_genes()`](https://aidanfred24.github.io/pathdb/reference/get_genes.md)
   : Get Gene Information
 - [`get_pathways()`](https://aidanfred24.github.io/pathdb/reference/get_pathways.md)
-  : Get Species Pathways
+  : Get the Pathways of a Species or of Your Genes
 - [`get_table()`](https://aidanfred24.github.io/pathdb/reference/get_table.md)
-  : Get Table from Selected Database
+  : Read a Table of a Species Database
+- [`hypoxia_GOBP`](https://aidanfred24.github.io/pathdb/reference/hypoxia_GOBP.md)
+  : Example Data: GO Biological Process Gene Sets for the Hypoxia Genes
 - [`hypoxia_T2G`](https://aidanfred24.github.io/pathdb/reference/hypoxia_T2G.md)
-  : Example KEGG Pathway Mapping for Hypoxia
+  : Example Data: KEGG Gene Sets for the Hypoxia Genes
 - [`hypoxia_deseq`](https://aidanfred24.github.io/pathdb/reference/hypoxia_deseq.md)
-  : Hypoxia Data Differential Expression Analysis Results
+  : Example Data: DESeq2 Results for the Hypoxia Read Counts
 - [`hypoxia_reads`](https://aidanfred24.github.io/pathdb/reference/hypoxia_reads.md)
-  : Hypoxia Data Gene Counts
+  : Example Data: RNA-seq Read Counts of Human Cells under Hypoxia
 - [`list_tables()`](https://aidanfred24.github.io/pathdb/reference/list_tables.md)
-  : List Table Options
+  : List the Tables of a Species Database
 - [`path_categories()`](https://aidanfred24.github.io/pathdb/reference/path_categories.md)
-  : Retrieve Pathway Categories
-- [`path_filter()`](https://aidanfred24.github.io/pathdb/reference/path_filter.md)
-  : Filter Pathway Information By Category
+  : List the Pathway Categories of a Species
+- [`path_filter()`](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)
+  : Deprecated Functions and Arguments in pathdb
+- [`pathdb`](https://aidanfred24.github.io/pathdb/reference/pathdb-package.md)
+  [`pathdb-package`](https://aidanfred24.github.io/pathdb/reference/pathdb-package.md)
+  : pathdb: Comprehensive Database for Pathway Enrichment Analysis
+- [`pathdb_cache()`](https://aidanfred24.github.io/pathdb/reference/pathdb_cache.md)
+  [`clear_cache()`](https://aidanfred24.github.io/pathdb/reference/pathdb_cache.md)
+  : Manage Downloaded Database Files
 - [`process_data()`](https://aidanfred24.github.io/pathdb/reference/process_data.md)
-  : Process Gene Expression Data
+  : Clean RNA-seq Read Counts
 - [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md)
-  : Search for Species by Name
+  : Find a Species and Its Dataset Name
 
 # Articles
 

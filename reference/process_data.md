@@ -1,7 +1,22 @@
-# Process Gene Expression Data
+# Clean RNA-seq Read Counts
 
-Performs pre-processing, missing value imputation, filtering, and
-transformation on gene expression count data.
+Prepares raw RNA-seq read counts for differential expression analysis,
+for example with DESeq2. The steps are:
+
+1.  If `data` has one character column, use it as row names (gene IDs).
+
+2.  Replace missing values (see `missing_value`).
+
+3.  Round the counts to whole numbers.
+
+4.  Remove genes with low counts: a gene is kept if its counts per
+    million (CPM) are at least `min_cpm` in at least `n_min_samples`
+    samples.
+
+5.  If `rescale = TRUE` and some counts exceed 2 billion, divide all
+    counts by a common factor.
+
+6.  Sort the genes from most to least variable (standard deviation).
 
 ## Usage
 
@@ -19,88 +34,82 @@ process_data(
 
 - data:
 
-  A numeric matrix or data frame (\> 1 columns) of gene expression
-  counts.
+  Numeric matrix or data frame of raw read counts: one row per gene and
+  one column per sample (at least two), like `hypoxia_reads`.
 
 - missing_value:
 
-  Character. Method to handle missing values. Options:
-
-  - `"geneMedian"`: Impute using the median expression of the gene
-    across samples.
-
-  - `"treatAsZero"`: Replace NAs with 0.
-
-  - `"groupMedian"`: Impute using the median of the sample group
-    (detected from colnames).
+  Character. How to replace missing values: `"geneMedian"` (default;
+  median of the gene), `"treatAsZero"` (zero) or `"groupMedian"` (median
+  of the gene in its sample group, taken from the column names).
 
 - min_cpm:
 
-  Numeric. Minimum counts per million threshold for filtering genes.
+  Numeric. Minimum counts per million.
 
 - n_min_samples:
 
-  Numeric. Minimum number of samples that must meet the `min_cpm`
-  threshold for a gene to be retained.
+  Numeric. Minimum number of samples that reach `min_cpm`.
 
 - rescale:
 
-  Logical. TRUE allows for rescaling if values are exceedingly large.
+  Logical. If `TRUE` and some counts exceed 2 billion, divide all counts
+  by a common factor.
 
 ## Value
 
-The processed and transformed data matrix.
+A numeric matrix of whole-number counts, with genes in rows (most
+variable first) and samples in columns.
+
+## Details
+
+The counts are not normalized or log-transformed. If a sample has only
+zeros, steps 4 and 5 are skipped.
+
+As in iDEP, convert the gene IDs with
+[`convert_id()`](https://aidanfred24.github.io/pathdb/reference/convert_id.md)
+first and then clean the converted counts, so that rows of the same gene
+are combined before genes with low counts are removed.
+
+## See also
+
+The example of
+[`get_DEG()`](https://aidanfred24.github.io/pathdb/reference/get_DEG.md)
+uses this function in the whole analysis of a data frame.
+
+Other enrichment:
+[`T2G_prep()`](https://aidanfred24.github.io/pathdb/reference/T2G_prep.md),
+[`convert_id()`](https://aidanfred24.github.io/pathdb/reference/convert_id.md),
+[`get_DEG()`](https://aidanfred24.github.io/pathdb/reference/get_DEG.md)
 
 ## Examples
 
 ``` r
-# Check example data
-summary(pathdb::hypoxia_reads)
-#>  MRS1220_hypoxia_rep1 MRS1220_hypoxia_rep2 vehicle_hypoxia_rep1
-#>  Min.   :     0.0     Min.   :     0.0     Min.   :     0      
-#>  1st Qu.:     0.0     1st Qu.:     0.0     1st Qu.:     0      
-#>  Median :     0.0     Median :     1.0     Median :     1      
-#>  Mean   :   554.5     Mean   :   554.9     Mean   :   540      
-#>  3rd Qu.:   128.0     3rd Qu.:   131.0     3rd Qu.:   124      
-#>  Max.   :295557.0     Max.   :301342.0     Max.   :328799      
-#>  vehicle_hypoxia_rep2
-#>  Min.   :     0      
-#>  1st Qu.:     0      
-#>  Median :     0      
-#>  Mean   :   637      
-#>  3rd Qu.:   128      
-#>  Max.   :379017      
-nrow(pathdb::hypoxia_reads)
-#> [1] 35238
+# Raw read counts of the example data: genes in rows, 4 samples
+dim(hypoxia_reads)
+#> [1] 35238     4
 
-# YOU decide how your data is transformed.
-# Here, we want to:
-# Replace missing values with median
-# Set minimum counts-per-million of 0.4
-# Meet CPM threshold in 2 samples
-# Keep raw counts
-
-hypox_filtered <- process_data(data = pathdb::hypoxia_reads,
-                               missing_value = "geneMedian",
-                               min_cpm = 0.4,
-                               n_min_samples = 2)
-
-# Check filtered data
-summary(hypox_filtered)
-#>  MRS1220_hypoxia_rep1 MRS1220_hypoxia_rep2 vehicle_hypoxia_rep1
-#>  Min.   :     0       Min.   :     0.00    Min.   :     0      
-#>  1st Qu.:    70       1st Qu.:    72.25    1st Qu.:    67      
-#>  Median :   284       Median :   283.00    Median :   269      
-#>  Mean   :  1451       Mean   :  1452.09    Mean   :  1413      
-#>  3rd Qu.:   937       3rd Qu.:   920.00    3rd Qu.:   886      
-#>  Max.   :295557       Max.   :301342.00    Max.   :328799      
-#>  vehicle_hypoxia_rep2
-#>  Min.   :     0      
-#>  1st Qu.:    70      
-#>  Median :   289      
-#>  Mean   :  1667      
-#>  3rd Qu.:  1012      
-#>  Max.   :379017      
-nrow(hypox_filtered)
-#> [1] 13458
+# Keep the genes with at least 0.5 counts per million in at least
+# 2 samples
+counts <- process_data(data = hypoxia_reads,
+                       missing_value = "geneMedian",
+                       min_cpm = 0.5,
+                       n_min_samples = 2)
+dim(counts)
+#> [1] 13108     4
+head(counts)
+#>          MRS1220_hypoxia_rep1 MRS1220_hypoxia_rep2 vehicle_hypoxia_rep1
+#> FTH1                   295557               301342               328799
+#> VIM                    250642               247832               269108
+#> SERPINE1               155149               147287               165520
+#> EEF1A1                 198071               228044               195730
+#> GAPDH                  163113               174065               158049
+#> TMSB10                 108461               121423               111786
+#>          vehicle_hypoxia_rep2
+#> FTH1                   379017
+#> VIM                    324018
+#> SERPINE1               213030
+#> EEF1A1                 247176
+#> GAPDH                  211711
+#> TMSB10                 154518
 ```
