@@ -4,7 +4,7 @@
 #' clusterProfiler, for [clusterProfiler::enricher()] and
 #' [clusterProfiler::GSEA()].
 #'
-#' @param dataset Character. Dataset name of the species from
+#' @param org_dataset Character. Dataset name of the species from
 #'   [search_species()], e.g. `"hsapiens_gene_ensembl"` (Human).
 #' @param category Character vector of pathway categories, e.g. `"GOBP"`
 #'   (default), `"KEGG"` or `"GOCC"`. See [path_categories()]. Many
@@ -37,30 +37,30 @@
 #' # Uses the Human database (about 1.2 GB download the first time)
 #'
 #' # Dataset name of Human, from search_species("Human")
-#' dataset <- "hsapiens_gene_ensembl"
+#' org_dataset <- "hsapiens_gene_ensembl"
 #'
 #' # KEGG gene sets of Human
-#' gene_sets <- T2G_prep(dataset = dataset, category = "KEGG")
+#' gene_sets <- T2G_prep(org_dataset = org_dataset, category = "KEGG")
 #' head(gene_sets)
 #'
 #' # Only the genes measured in hypoxia_reads (the background)
-#' gene_sets <- T2G_prep(dataset = dataset, category = "KEGG",
+#' gene_sets <- T2G_prep(org_dataset = org_dataset, category = "KEGG",
 #'                       genes = rownames(hypoxia_reads))
 #'
 #' # Pathway IDs as names: use t2g[, 1:2] as TERM2GENE and
 #' # unique(t2g[, c(1, 3)]) as TERM2NAME in clusterProfiler
-#' t2g <- T2G_prep(dataset = dataset, category = "KEGG", term = "id")
+#' t2g <- T2G_prep(org_dataset = org_dataset, category = "KEGG", term = "id")
 #' head(t2g)
-T2G_prep <- function(dataset = NULL,
+T2G_prep <- function(org_dataset = NULL,
                      category = "GOBP",
                      genes = NULL,
                      term = c("description", "id"),
                      species_id = NULL) {
     term <- match.arg(term)
-    dataset <- resolve_dataset(dataset, species_id, required = TRUE)
+    org_dataset <- resolve_dataset(org_dataset, species_id, required = TRUE)
 
     # Query pathways
-    path_map <- pathway_map(dataset = dataset,
+    path_map <- pathway_map(org_dataset = org_dataset,
                             genes = genes,
                             category = category)
 
@@ -69,7 +69,7 @@ T2G_prep <- function(dataset = NULL,
         return(NULL)
     }
 
-    conn <- open_database(dataset)
+    conn <- open_database(org_dataset)
     on.exit(DBI::dbDisconnect(conn))
     # Retrieve Pathway Info
     # Query unique pathway information

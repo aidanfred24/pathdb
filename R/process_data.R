@@ -7,7 +7,7 @@
 #' 3. Round the counts to whole numbers.
 #' 4. Remove genes with low counts: a gene is kept if its counts per
 #'    million (CPM) are at least `min_cpm` in at least `n_min_samples`
-#'    samples.
+#'    samples. A message tells how many genes are kept and removed.
 #' 5. If `rescale = TRUE` and some counts exceed 2 billion, divide all
 #'    counts by a common factor.
 #' 6. Sort the genes from most to least variable (standard deviation).
@@ -130,6 +130,8 @@ process_data <- function(data,
     data <- round(data, 0)
     # a sample with only zeros has no CPM: skip the filter
     if (any(apply(data, 2, function(col) all(col == 0)))) {
+        message("A sample has only zeros, so genes with low counts were ",
+                "not removed.")
         return(as.matrix(data))
     }
 
@@ -137,8 +139,15 @@ process_data <- function(data,
     # n_min_samples samples
     counts <- as.matrix(data)
     cpm <- t(t(counts) / colSums(counts)) * 1e6
+    n_genes <- nrow(data)
     data <- data[which(rowSums(cpm >= min_cpm) >= n_min_samples), ,
                  drop = FALSE]
+    message(format_count(nrow(data)), " of ", format_count(n_genes),
+            " genes kept (at least ", min_cpm, " counts per million in at ",
+            "least ", n_min_samples,
+            if (n_min_samples == 1) " sample); " else " samples); ",
+            format_count(n_genes - nrow(data)),
+            " genes removed for low counts.")
     if (nrow(data) == 0) {
         warning("No gene has at least ", min_cpm, " counts per million in ",
                 n_min_samples, " samples; lower min_cpm or n_min_samples",
@@ -171,6 +180,15 @@ process_data <- function(data,
     data <- data[order(-apply(data, 1, sd)), , drop = FALSE]
 
     return(as.matrix(data))
+}
+
+#' Number with a thousands separator, e.g. 13,038
+#'
+#' @param x Number.
+#' @returns Character.
+#' @noRd
+format_count <- function(x) {
+    format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
 }
 
 #' Sample groups from sample names

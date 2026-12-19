@@ -42,7 +42,7 @@ for example with DESeq2. The steps are:
 \item Round the counts to whole numbers.
 \item Remove genes with low counts: a gene is kept if its counts per
 million (CPM) are at least \code{min_cpm} in at least \code{n_min_samples}
-samples.
+samples. A message tells how many genes are kept and removed.
 \item If \code{rescale = TRUE} and some counts exceed 2 billion, divide all
 counts by a common factor.
 \item Sort the genes from most to least variable (standard deviation).

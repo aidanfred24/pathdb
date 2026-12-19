@@ -20,7 +20,7 @@ common name, scientific name, dataset name and taxonomy ID),
 A data frame with one row per species found, or \code{NULL} with a
 message if none is found:
 \describe{
-\item{dataset}{Dataset name, used by the other pathdb functions.}
+\item{org_dataset}{Dataset name, used by the other pathdb functions.}
 \item{name}{Species name and genome version.}
 \item{taxon_id}{NCBI taxonomy ID.}
 \item{academicName}{Scientific name.}
@@ -62,10 +62,10 @@ search_species("arabidopsis thaliana")
 search_species(9606)     # Human
 search_species("7955")   # Zebrafish
 
-# Pick a row and use its dataset in the next steps
-dataset <- "hsapiens_gene_ensembl"
-# list_tables(dataset)
-# get_genes(dataset)
+# Pick a row and use its org_dataset in the next steps
+org_dataset <- "hsapiens_gene_ensembl"
+# list_tables(org_dataset)
+# get_genes(org_dataset)
 \dontshow{\}) # examplesIf}
 }
 \concept{species}

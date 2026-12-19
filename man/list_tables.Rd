@@ -4,15 +4,15 @@
 \alias{list_tables}
 \title{List the Tables of a Species Database}
 \usage{
-list_tables(dataset = NULL, species_id = NULL)
+list_tables(org_dataset = NULL, species_id = NULL)
 }
 \arguments{
-\item{dataset}{Character. Dataset name of the species from
+\item{org_dataset}{Character. Dataset name of the species from
 \code{\link[=search_species]{search_species()}}, e.g. \code{"hsapiens_gene_ensembl"} (Human). If \code{NULL}
 (default), the tables of the species list (as in pathdb 0.1.0).}
 
 \item{species_id}{Deprecated. Species ID of pathdb 0.1.0, e.g. \code{96} for
-Human; use \code{dataset} instead (see "Species IDs" in
+Human; use \code{org_dataset} instead (see "Species IDs" in
 \link{pathdb-deprecated}).}
 }
 \value{
@@ -26,15 +26,15 @@ in \code{\link[=get_table]{get_table()}}.
 \examples{
 \dontshow{if (interactive() && curl::has_internet()) withAutoprint(\{ # examplesIf}
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # Tables of the Human database
-list_tables(dataset)
+list_tables(org_dataset)
 
 # The source table (origin and version of the pathway data, see
 # get_table()) exists only for some species:
 # Human has one, the Indian cobra has not
-"source" \%in\% list_tables(dataset)
+"source" \%in\% list_tables(org_dataset)
 "source" \%in\% list_tables("nnaja_gene_ensembl")
 \dontshow{\}) # examplesIf}
 }

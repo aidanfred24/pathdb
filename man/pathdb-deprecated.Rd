@@ -5,10 +5,15 @@
 \alias{path_filter}
 \title{Deprecated Functions and Arguments in pathdb}
 \usage{
-path_filter(dataset = NULL, genes = NULL, category = "GOBP", species_id = NULL)
+path_filter(
+  org_dataset = NULL,
+  genes = NULL,
+  category = "GOBP",
+  species_id = NULL
+)
 }
 \arguments{
-\item{dataset}{Character. Dataset name of the species from
+\item{org_dataset}{Character. Dataset name of the species from
 \code{\link[=search_species]{search_species()}}, e.g. \code{"hsapiens_gene_ensembl"} (Human).}
 
 \item{genes}{Character vector of gene IDs of any type supported by
@@ -18,7 +23,7 @@ path_filter(dataset = NULL, genes = NULL, category = "GOBP", species_id = NULL)
 (default). See \code{\link[=path_categories]{path_categories()}}.}
 
 \item{species_id}{Deprecated. Species ID of pathdb 0.1.0, e.g. \code{96} for
-Human; use \code{dataset} instead (see "Species IDs" in
+Human; use \code{org_dataset} instead (see "Species IDs" in
 \link{pathdb-deprecated}).}
 }
 \value{
@@ -37,8 +42,8 @@ version.
 per gene and pathway, with the pathway names), or \code{\link[=T2G_prep]{T2G_prep()}} for gene
 sets.
 \item The argument \code{species_id} (e.g. \code{species_id = 96} for Human): use
-\code{dataset} with the dataset name from \code{\link[=search_species]{search_species()}}, e.g.
-\code{dataset = "hsapiens_gene_ensembl"}.
+\code{org_dataset} with the dataset name from \code{\link[=search_species]{search_species()}}, e.g.
+\code{org_dataset = "hsapiens_gene_ensembl"}.
 }
 
 To run code written for pathdb 0.1.0 unchanged, set
@@ -51,7 +56,7 @@ column \code{id} with the species IDs of 0.1.0 (e.g. 96 for Human).
 pathdb 0.1.0 identified a species by its ID in database release data113.
 Species IDs differ between releases (in data115, the default, 96 is not
 Human), so a species ID, given as \code{species_id} or as a number in
-\code{dataset}, is always read as an ID of data113 and translated to its
+\code{org_dataset}, is always read as an ID of data113 and translated to its
 dataset name; the warning shows that name. Dataset names generally stay
 the same between releases. The data113 species list (a 20 MB download)
 is downloaded once if needed.

@@ -8,8 +8,8 @@
 #'   per gene and pathway, with the pathway names), or [T2G_prep()] for gene
 #'   sets.
 #' * The argument `species_id` (e.g. `species_id = 96` for Human): use
-#'   `dataset` with the dataset name from [search_species()], e.g.
-#'   `dataset = "hsapiens_gene_ensembl"`.
+#'   `org_dataset` with the dataset name from [search_species()], e.g.
+#'   `org_dataset = "hsapiens_gene_ensembl"`.
 #'
 #' To run code written for pathdb 0.1.0 unchanged, set
 #' `options(pathdb.db_version = "data113")` at its start: pathdb then uses
@@ -20,15 +20,15 @@
 #' pathdb 0.1.0 identified a species by its ID in database release data113.
 #' Species IDs differ between releases (in data115, the default, 96 is not
 #' Human), so a species ID, given as `species_id` or as a number in
-#' `dataset`, is always read as an ID of data113 and translated to its
+#' `org_dataset`, is always read as an ID of data113 and translated to its
 #' dataset name; the warning shows that name. Dataset names generally stay
 #' the same between releases. The data113 species list (a 20 MB download)
 #' is downloaded once if needed.
 #'
-#' @param dataset Character. Dataset name of the species from
+#' @param org_dataset Character. Dataset name of the species from
 #'   [search_species()], e.g. `"hsapiens_gene_ensembl"` (Human).
 #' @param species_id Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for
-#'   Human; use `dataset` instead (see "Species IDs" in
+#'   Human; use `org_dataset` instead (see "Species IDs" in
 #'   [pathdb-deprecated]).
 #' @param genes Character vector of gene IDs of any type supported by
 #'   [convert_id()]. If `NULL` (default), all genes of the categories.
@@ -51,13 +51,13 @@ NULL
 
 #' @rdname pathdb-deprecated
 #' @export
-path_filter <- function(dataset = NULL,
+path_filter <- function(org_dataset = NULL,
                         genes = NULL,
                         category = "GOBP",
                         species_id = NULL) {
     .Deprecated(msg = paste(
         "path_filter() is deprecated. Use get_pathways(keep_genes = TRUE),",
         "or T2G_prep() for gene sets."))
-    dataset <- resolve_dataset(dataset, species_id, required = TRUE)
-    pathway_map(dataset = dataset, genes = genes, category = category)
+    org_dataset <- resolve_dataset(org_dataset, species_id, required = TRUE)
+    pathway_map(org_dataset = org_dataset, genes = genes, category = category)
 }

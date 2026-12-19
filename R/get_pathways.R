@@ -4,7 +4,7 @@
 #' or only those that contain the given genes. For gene sets to use in an
 #' enrichment analysis, use [T2G_prep()].
 #'
-#' @param dataset Character. Dataset name of the species from
+#' @param org_dataset Character. Dataset name of the species from
 #'   [search_species()], e.g. `"hsapiens_gene_ensembl"` (Human).
 #' @param genes Character vector of gene IDs of any type supported by
 #'   [convert_id()]. If `NULL` (default), all pathways of the categories
@@ -34,29 +34,29 @@
 #'
 #' @examplesIf interactive() && curl::has_internet()
 #' # Dataset name of Human, from search_species("Human")
-#' dataset <- "hsapiens_gene_ensembl"
+#' org_dataset <- "hsapiens_gene_ensembl"
 #'
 #' # GO Biological Process pathways of the genes in hypoxia_reads
-#' path_info <- get_pathways(dataset = dataset,
+#' path_info <- get_pathways(org_dataset = org_dataset,
 #'                           genes = rownames(hypoxia_reads),
 #'                           category = "GOBP")
 #' head(path_info)
 #'
 #' # All KEGG pathways of Human
-#' kegg <- get_pathways(dataset = dataset, category = "KEGG")
+#' kegg <- get_pathways(org_dataset = org_dataset, category = "KEGG")
 #'
 #' # Which of these genes is in which KEGG pathway?
-#' get_pathways(dataset = dataset,
+#' get_pathways(org_dataset = org_dataset,
 #'              genes = c("TP53", "BRCA1", "EGFR"),
 #'              category = "KEGG", keep_genes = TRUE)
 #'
-get_pathways <- function(dataset = NULL,
+get_pathways <- function(org_dataset = NULL,
                          genes = NULL,
                          category = "GOBP",
                          keep_genes = FALSE,
                          species_id = NULL) {
-    dataset <- resolve_dataset(dataset, species_id, required = TRUE)
-    conn <- open_database(dataset)
+    org_dataset <- resolve_dataset(org_dataset, species_id, required = TRUE)
+    conn <- open_database(org_dataset)
     on.exit(DBI::dbDisconnect(conn))
 
     pathways <- DBI::dbGetQuery(conn, "select * from pathwayInfo")
@@ -71,7 +71,7 @@ get_pathways <- function(dataset = NULL,
         pathways <- merge(pathways, path_ids,
                           by.x = "id", by.y = "pathwayID")
     } else {
-        path_map <- pathway_map(dataset, genes = genes, category = category)
+        path_map <- pathway_map(org_dataset, genes = genes, category = category)
         path_map$pathwayID <- as.character(path_map$pathwayID)
 
         pathways <- dplyr::left_join(x = path_map, y = pathways,

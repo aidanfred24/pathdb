@@ -3,21 +3,21 @@
 ## Breaking changes and deprecations
 
 * A species is now identified by its dataset name from `search_species()`,
-  e.g. `dataset = "hsapiens_gene_ensembl"` for Human, instead of a species
+  e.g. `org_dataset = "hsapiens_gene_ensembl"` for Human, instead of a species
   ID. Dataset names generally stay the same between database releases;
   species IDs do not.
 * The argument `species_id` (e.g. `species_id = 96`) and numbers given as
-  `dataset` still work but are deprecated. They are read as species IDs of
+  `org_dataset` still work but are deprecated. They are read as species IDs of
   pathdb 0.1.0 (release data113) and translated to the dataset name, with a
   warning that gives the name to use.
 * `path_filter()` is deprecated (see `?pathdb-deprecated`). Use
   `get_pathways(keep_genes = TRUE)` or `T2G_prep()` instead.
-* `search_species()` returns five columns: `dataset`, `name`, `taxon_id`,
+* `search_species()` returns five columns: `org_dataset`, `name`, `taxon_id`,
   `academicName` and `group`. A number is searched as an NCBI taxonomy ID;
   `name_type = "id"` (species ID of pathdb 0.1.0) is deprecated.
   The column `id` (species ID) is returned only with release data113, so
   code written for 0.1.0 that reads `search_species(...)$id` runs after
-  `options(pathdb.db_version = "data113")`; otherwise use `$dataset`.
+  `options(pathdb.db_version = "data113")`; otherwise use `$org_dataset`.
 
 ## Database
 
@@ -74,7 +74,8 @@
 ## Other changes
 
 * `process_data()` computes counts per million itself; edgeR is no longer
-  needed.
+  needed. A message tells how many genes are kept and how many are removed
+  for low counts.
 * The vignettes cover the whole analysis, from read counts to enrichment
   (convert the IDs first, then clean the counts, as in iDEP), and the
   enrichment of a gene list. The ORA and GSEA run from `hypoxia_deseq` and

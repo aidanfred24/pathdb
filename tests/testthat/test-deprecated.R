@@ -9,7 +9,7 @@ test_that("species IDs are translated to dataset names of data113", {
 
     pathdb_state$legacy_ids <- NULL
     expect_warning(ds <- resolve_dataset(species_id = 99),
-                   "dataset = \"nnaja_gene_ensembl\"")
+                   "org_dataset = \"nnaja_gene_ensembl\"")
     expect_equal(ds, "nnaja_gene_ensembl")
     # warned once per ID and session
     expect_silent(resolve_dataset(99))
@@ -35,10 +35,10 @@ test_that("species_id works in the functions of pathdb 0.1.0", {
     expect_equal(quiet(get_genes(species_id = 99, genes = genes)),
                  quiet(get_genes(cobra, genes = genes)))
     expect_equal(quiet(convert_id(genes, species_id = 99)),
-                 quiet(convert_id(genes, dataset = cobra)))
-    # a number as positional dataset, as in convert_id(genes, NULL, 99)
+                 quiet(convert_id(genes, org_dataset = cobra)))
+    # a number as positional org_dataset, as in convert_id(genes, NULL, 99)
     expect_equal(quiet(convert_id(genes, NULL, 99)),
-                 quiet(convert_id(genes, dataset = cobra)))
+                 quiet(convert_id(genes, org_dataset = cobra)))
     expect_equal(quiet(get_pathways(species_id = 99, category = "GOBP")),
                  quiet(get_pathways(cobra, category = "GOBP")))
     expect_equal(quiet(T2G_prep(species_id = 99, category = "GOBP")),

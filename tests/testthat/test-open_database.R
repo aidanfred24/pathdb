@@ -56,5 +56,5 @@ test_that("open_database takes one dataset name", {
     skip_if_offline()
     skip_on_cran()   # the first check downloads the species list
 
-    expect_error(open_database(dataset = c(1, 2)), "one dataset name")
+    expect_error(open_database(org_dataset = c(1, 2)), "one dataset name")
 })

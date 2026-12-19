@@ -3,6 +3,11 @@
 This is an update of pathdb, version 0.2.0 (0.1.0 is on CRAN). The
 changes are listed in NEWS.md.
 
+The maintainer changes from Aidan Frederick to Jianli Qi. Aidan Frederick
+agrees and remains an author, with the new email address
+aidan.frederick@jacks.sdstate.edu, because the staff address
+Aidan.Frederick@sdstate.edu will be closed.
+
 ## Test environments
 
 * Local: Windows 11, R 4.5.2
@@ -32,8 +37,8 @@ KEGG) are written out in `?pathdb`.
 
 ## Examples that need the internet
 
-Most functions read a species database from the server of South Dakota
-State University. Each database is downloaded the first time it is used:
+Most functions read a species database from the server of the iDEP and
+ShinyGO bioinformatics database. Each database is downloaded the first time it is used:
 Human is a 1.2 GB download and 9 GB on disk. The examples of these
 functions, including search_species() (which downloads the species list),
 therefore run only in interactive sessions
