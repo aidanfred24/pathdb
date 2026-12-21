@@ -31,9 +31,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          # BH pinned until the released BiocParallel compiles with BH >= 1.90
-          # (Bioconductor/BiocParallel#290); remove the pin then
-          extra-packages: any::pkgdown, local::., BH@1.87.0-1
+          extra-packages: any::pkgdown, local::.
           needs: website
 
       - name: Build site
