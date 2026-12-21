@@ -5,7 +5,7 @@
 #' [get_pathways()] and [T2G_prep()]. Names can differ between species and
 #' sources; STRING-db species, for example, use `"Reactome Pathways"`.
 #'
-#' @param dataset Character. Dataset name of the species from
+#' @param org_dataset Character. Dataset name of the species from
 #'   [search_species()], e.g. `"hsapiens_gene_ensembl"` (Human).
 #' @inheritParams pathdb-deprecated
 #'
@@ -19,20 +19,20 @@
 #'
 #' @examplesIf interactive() && curl::has_internet()
 #' # Dataset name of Human, from search_species("Human")
-#' dataset <- "hsapiens_gene_ensembl"
+#' org_dataset <- "hsapiens_gene_ensembl"
 #'
 #' # Pathway categories of Human
-#' categories <- path_categories(dataset = dataset)
+#' categories <- path_categories(org_dataset = org_dataset)
 #' head(categories)
 #'
 #' # The categories table has the same names and the size of each category
-#' head(get_table(dataset, "categories"))
+#' head(get_table(org_dataset, "categories"))
 #'
-path_categories <- function(dataset = NULL, species_id = NULL){
+path_categories <- function(org_dataset = NULL, species_id = NULL){
 
-    dataset <- resolve_dataset(dataset, species_id, required = TRUE)
+    org_dataset <- resolve_dataset(org_dataset, species_id, required = TRUE)
 
-    conn <- open_database(dataset)
+    conn <- open_database(org_dataset)
     on.exit(DBI::dbDisconnect(conn))
 
     # Query unique categories
@@ -51,7 +51,7 @@ path_categories <- function(dataset = NULL, species_id = NULL){
     }
 
     if (nrow(cats) == 0) {
-        stop("No pathway categories found for ", dataset, call. = FALSE)
+        stop("No pathway categories found for ", org_dataset, call. = FALSE)
     }
 
     return(cats)

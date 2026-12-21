@@ -7,10 +7,10 @@
 \usage{
 pathdb_cache()
 
-clear_cache(dataset = NULL, all = FALSE, ask = interactive())
+clear_cache(org_dataset = NULL, all = FALSE, ask = interactive())
 }
 \arguments{
-\item{dataset}{Character vector. Dataset names from \code{\link[=search_species]{search_species()}}
+\item{org_dataset}{Character vector. Dataset names from \code{\link[=search_species]{search_species()}}
 whose database files are deleted.}
 
 \item{all}{Logical. If \code{TRUE}, delete all downloaded files.}
@@ -44,8 +44,8 @@ pathdb_cache()
 
 \dontrun{
 # Delete the Human database (downloaded again when needed)
-dataset <- "hsapiens_gene_ensembl"
-clear_cache(dataset)
+org_dataset <- "hsapiens_gene_ensembl"
+clear_cache(org_dataset)
 
 # Delete everything
 clear_cache(all = TRUE)

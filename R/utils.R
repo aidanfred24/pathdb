@@ -25,7 +25,7 @@ query_ids <- function(conn, ids, sql, params = NULL) {
 #' genes or for the given genes only. Used by [T2G_prep()] and by the
 #' deprecated `path_filter()`.
 #'
-#' @param dataset Dataset name of the species.
+#' @param org_dataset Dataset name of the species.
 #' @param genes Optional character vector of gene IDs of any supported ID
 #'   type; they are converted with [convert_id()].
 #' @param category Character vector of pathway categories. A warning is
@@ -36,15 +36,15 @@ query_ids <- function(conn, ids, sql, params = NULL) {
 #'   have an additional column `IEA`. For large species and categories the
 #'   result can be big (Human GOBP: ~1.4 million rows).
 #' @noRd
-pathway_map <- function(dataset,
+pathway_map <- function(org_dataset,
                         genes = NULL,
                         category = "GOBP") {
-    conn <- open_database(dataset)
+    conn <- open_database(org_dataset)
     on.exit(DBI::dbDisconnect(conn))
 
     ens_ids <- NULL
     if (!is.null(genes)) {
-        gene_map <- convert_id(genes = genes, dataset = dataset)
+        gene_map <- convert_id(genes = genes, org_dataset = org_dataset)
         if (is.null(gene_map) || nrow(gene_map) == 0) {
             stop("Could not map any genes to Ensembl IDs.")
         }
@@ -206,53 +206,53 @@ legacy_dataset <- function(id) {
         known[[key]] <- hit$ensembl_dataset[1]
         pathdb_state$legacy_ids <- known
         warning("Species IDs are deprecated; use the dataset name instead. ",
-                "Species ID ", id, " is dataset = \"", known[[key]], "\". ",
+                "Species ID ", id, " is org_dataset = \"", known[[key]], "\". ",
                 "Species IDs differ between database releases; dataset names ",
                 "generally stay the same. See ?search_species.", call. = FALSE)
     }
     known[[key]]
 }
 
-#' Dataset from the arguments `dataset` and the deprecated `species_id`
+#' Dataset from the arguments `org_dataset` and the deprecated `species_id`
 #'
-#' @param dataset Dataset name, species ID of pathdb 0.1.0, or `NULL`.
+#' @param org_dataset Dataset name, species ID of pathdb 0.1.0, or `NULL`.
 #' @param species_id Species ID of pathdb 0.1.0, or `NULL`.
 #' @param required If `TRUE`, stop when both are `NULL`.
 #' @returns The dataset name (a species ID is translated with
 #'   `legacy_dataset()`), or `NULL` if both are `NULL`.
 #' @noRd
-resolve_dataset <- function(dataset = NULL, species_id = NULL,
+resolve_dataset <- function(org_dataset = NULL, species_id = NULL,
                             required = FALSE) {
     if (!is.null(species_id)) {
-        if (!is.null(dataset)) {
-            stop("Give dataset or species_id, not both.", call. = FALSE)
+        if (!is.null(org_dataset)) {
+            stop("Give org_dataset or species_id, not both.", call. = FALSE)
         }
-        dataset <- species_id
+        org_dataset <- species_id
     }
-    if (is.null(dataset)) {
+    if (is.null(org_dataset)) {
         if (required) {
             stop("Give a dataset name, e.g. \"hsapiens_gene_ensembl\".",
                  " Find it with search_species().", call. = FALSE)
         }
         return(NULL)
     }
-    check_species(dataset)
-    if (!is.na(suppressWarnings(as.numeric(dataset)))) {
-        dataset <- legacy_dataset(dataset)
+    check_species(org_dataset)
+    if (!is.na(suppressWarnings(as.numeric(org_dataset)))) {
+        org_dataset <- legacy_dataset(org_dataset)
     }
-    dataset
+    org_dataset
 }
 
 #' Columns of the species list shown to users
 #'
 #' @param org Data frame. Rows of the `orgInfo` table.
-#' @returns Data frame with columns `dataset` (from `ensembl_dataset`),
+#' @returns Data frame with columns `org_dataset` (from `ensembl_dataset`),
 #'   `name`, `taxon_id`, `academicName` and `group`.
 #' @noRd
 species_columns <- function(org) {
     out <- org[, c("ensembl_dataset", "name", "taxon_id", "academicName",
                    "group"), drop = FALSE]
-    names(out)[1] <- "dataset"
+    names(out)[1] <- "org_dataset"
     rownames(out) <- NULL
     out
 }

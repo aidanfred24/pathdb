@@ -1,18 +1,18 @@
-#' Open a species database, or the species list if `dataset` is `NULL`
+#' Open a species database, or the species list if `org_dataset` is `NULL`
 #'
 #' Used by all pathdb functions that read a database. The database is
 #' downloaded the first time (see "Downloads" in [connect_database()]).
 #' The exported `connect_database()` calls it.
 #'
-#' @param dataset Dataset name, species ID of pathdb 0.1.0, or `NULL`.
+#' @param org_dataset Dataset name, species ID of pathdb 0.1.0, or `NULL`.
 #' @returns A read-only `SQLiteConnection`; an error is raised if the
-#'   dataset is not found or the download fails.
+#'   species is not found or the download fails.
 #' @noRd
-open_database <- function(dataset = NULL) {
+open_database <- function(org_dataset = NULL) {
     db_ver <- db_release()
     db_url <- "https://bioinformatics.sdstate.edu/data/"
 
-    if (!is.null(dataset)) check_species(dataset)
+    if (!is.null(org_dataset)) check_species(org_dataset)
 
     # Allow downloads at least 3000 seconds (or the user's higher limit);
     # the user's setting is restored on exit
@@ -66,9 +66,9 @@ open_database <- function(dataset = NULL) {
     }
 
     # Database of one species, downloaded the first time
-    if (!is.null(dataset)) {
+    if (!is.null(org_dataset)) {
 
-        file <- find_species(dataset)$file
+        file <- find_species(org_dataset)$file
 
         db_file <- file.path(species_dir, file)
 
@@ -126,19 +126,19 @@ download_db <- function(url, destfile) {
 #'
 #' @param conn Connection from `open_database()`.
 #' @param db_file Character. Path of the database file.
-#' @param dataset Character. Dataset name, or `NULL` for the species list.
+#' @param org_dataset Character. Dataset name, or `NULL` for the species list.
 #' @returns The file size in MB, invisibly; an error is raised if the
 #'   database has no tables.
 #' @noRd
-check_database <- function(conn, db_file, dataset = NULL) {
+check_database <- function(conn, db_file, org_dataset = NULL) {
     if (length(DBI::dbListTables(conn)) == 0) {
-        if (is.null(dataset)) {
+        if (is.null(org_dataset)) {
             stop("The species list is empty or damaged. Delete the",
                  " downloaded files with clear_cache(all = TRUE) and retry.",
                  call. = FALSE)
         }
-        stop("The database of ", dataset, " is empty or damaged.",
-             " Delete it with clear_cache(\"", dataset, "\") and retry.",
+        stop("The database of ", org_dataset, " is empty or damaged.",
+             " Delete it with clear_cache(\"", org_dataset, "\") and retry.",
              call. = FALSE)
     }
     size_MB <- round(file.size(db_file) / 1024^2, 1)

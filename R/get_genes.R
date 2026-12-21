@@ -3,7 +3,7 @@
 #' Gives information on the genes of a species: all genes, or the genes in
 #' a list of IDs of any type.
 #'
-#' @param dataset Character. Dataset name of the species from
+#' @param org_dataset Character. Dataset name of the species from
 #'   [search_species()], e.g. `"hsapiens_gene_ensembl"` (Human).
 #' @param genes Character vector of gene IDs of any type supported by
 #'   [convert_id()]. If `NULL` (default), all genes are returned.
@@ -29,7 +29,7 @@
 #'
 #' @examplesIf interactive() && curl::has_internet()
 #' # Dataset name of Human, from search_species("Human")
-#' dataset <- "hsapiens_gene_ensembl"
+#' org_dataset <- "hsapiens_gene_ensembl"
 #'
 #' # The example data hypoxia_reads has gene symbols as row names
 #' head(rownames(hypoxia_reads))
@@ -37,20 +37,20 @@
 #' # Information on these genes. Any ID type works, because the IDs are
 #' # matched to Ensembl IDs first (see convert_id()). Column input_id shows
 #' # the ID you gave.
-#' genes <- get_genes(dataset = dataset,
+#' genes <- get_genes(org_dataset = org_dataset,
 #'                    genes = rownames(hypoxia_reads))
 #' head(genes)
 #'
 #' # Information on all genes of Human
-#' all_genes <- get_genes(dataset = dataset)
+#' all_genes <- get_genes(org_dataset = org_dataset)
 #' head(all_genes)
 #'
-get_genes <- function(dataset = NULL,
+get_genes <- function(org_dataset = NULL,
                       genes = NULL,
                       species_id = NULL) {
-    dataset <- resolve_dataset(dataset, species_id, required = TRUE)
+    org_dataset <- resolve_dataset(org_dataset, species_id, required = TRUE)
 
-    gene_table <- get_table(dataset = dataset,
+    gene_table <- get_table(org_dataset = org_dataset,
                             table = "geneInfo")
     for (col in intersect(c("symbol", "description"), names(gene_table))) {
         gene_table[[col]] <- trimws(gene_table[[col]])
@@ -58,7 +58,7 @@ get_genes <- function(dataset = NULL,
 
     if (!is.null(genes)) {
         genes <- convert_id(genes = genes,
-                            dataset = dataset)
+                            org_dataset = org_dataset)
 
         if (is.null(genes)) {
             return(cbind(input_id = character(0), gene_table[0, ]))

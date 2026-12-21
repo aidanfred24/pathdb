@@ -4,17 +4,17 @@
 \alias{get_genes}
 \title{Get Gene Information}
 \usage{
-get_genes(dataset = NULL, genes = NULL, species_id = NULL)
+get_genes(org_dataset = NULL, genes = NULL, species_id = NULL)
 }
 \arguments{
-\item{dataset}{Character. Dataset name of the species from
+\item{org_dataset}{Character. Dataset name of the species from
 \code{\link[=search_species]{search_species()}}, e.g. \code{"hsapiens_gene_ensembl"} (Human).}
 
 \item{genes}{Character vector of gene IDs of any type supported by
 \code{\link[=convert_id]{convert_id()}}. If \code{NULL} (default), all genes are returned.}
 
 \item{species_id}{Deprecated. Species ID of pathdb 0.1.0, e.g. \code{96} for
-Human; use \code{dataset} instead (see "Species IDs" in
+Human; use \code{org_dataset} instead (see "Species IDs" in
 \link{pathdb-deprecated}).}
 }
 \value{
@@ -41,7 +41,7 @@ a list of IDs of any type.
 \examples{
 \dontshow{if (interactive() && curl::has_internet()) withAutoprint(\{ # examplesIf}
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # The example data hypoxia_reads has gene symbols as row names
 head(rownames(hypoxia_reads))
@@ -49,12 +49,12 @@ head(rownames(hypoxia_reads))
 # Information on these genes. Any ID type works, because the IDs are
 # matched to Ensembl IDs first (see convert_id()). Column input_id shows
 # the ID you gave.
-genes <- get_genes(dataset = dataset,
+genes <- get_genes(org_dataset = org_dataset,
                    genes = rownames(hypoxia_reads))
 head(genes)
 
 # Information on all genes of Human
-all_genes <- get_genes(dataset = dataset)
+all_genes <- get_genes(org_dataset = org_dataset)
 head(all_genes)
 \dontshow{\}) # examplesIf}
 }

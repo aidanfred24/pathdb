@@ -44,7 +44,7 @@
 #'
 #' @examplesIf interactive() && curl::has_internet() && requireNamespace("DESeq2", quietly = TRUE) && requireNamespace("clusterProfiler", quietly = TRUE)
 #' # Dataset name of Human, from search_species("Human")
-#' dataset <- "hsapiens_gene_ensembl"
+#' org_dataset <- "hsapiens_gene_ensembl"
 #'
 #' # Needs the Bioconductor packages DESeq2 and clusterProfiler:
 #' # BiocManager::install(c("DESeq2", "clusterProfiler"))
@@ -54,7 +54,7 @@
 #' # that cannot be converted keep their own IDs, so their reads count in
 #' # the normalization
 #' counts <- convert_id(genes = rownames(hypoxia_reads),
-#'                      dataset = dataset,
+#'                      org_dataset = org_dataset,
 #'                      data = hypoxia_reads,
 #'                      keep_unmatched = TRUE)  # default; FALSE removes unconverted genes
 #'
@@ -79,7 +79,7 @@
 #' lengths(sig_lists)
 #'
 #' # 4. GO Biological Process gene sets of the measured genes
-#' gene_sets <- T2G_prep(dataset = dataset,
+#' gene_sets <- T2G_prep(org_dataset = org_dataset,
 #'                       category = "GOBP",
 #'                       genes = rownames(res))
 #' head(gene_sets)

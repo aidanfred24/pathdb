@@ -4,15 +4,15 @@
 \alias{connect_database}
 \title{Connect to the Database of a Species}
 \usage{
-connect_database(dataset = NULL, species_id = NULL)
+connect_database(org_dataset = NULL, species_id = NULL)
 }
 \arguments{
-\item{dataset}{Character. Dataset name of the species from
+\item{org_dataset}{Character. Dataset name of the species from
 \code{\link[=search_species]{search_species()}}, e.g. \code{"hsapiens_gene_ensembl"} (Human). \code{NULL}
 (default) opens the species list (table \code{orgInfo}).}
 
 \item{species_id}{Deprecated. Species ID of pathdb 0.1.0, e.g. \code{96} for
-Human; use \code{dataset} instead (see "Species IDs" in
+Human; use \code{org_dataset} instead (see "Species IDs" in
 \link{pathdb-deprecated}).}
 }
 \value{

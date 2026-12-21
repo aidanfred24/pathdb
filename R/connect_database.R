@@ -42,7 +42,7 @@
 #'   the file `pathdb_release.txt`).
 #' * All releases are listed at <https://bioinformatics.sdstate.edu/data/>.
 #'
-#' @param dataset Character. Dataset name of the species from
+#' @param org_dataset Character. Dataset name of the species from
 #'   [search_species()], e.g. `"hsapiens_gene_ensembl"` (Human). `NULL`
 #'   (default) opens the species list (table `orgInfo`).
 #' @inheritParams pathdb-deprecated
@@ -72,15 +72,17 @@
 #' # (Human: about 1.2 GB the first time)
 #' DBI::dbDisconnect(connect_database("hsapiens_gene_ensembl"))
 #' pathdb_cache()   # downloaded files and their size
-connect_database <- function(dataset = NULL, species_id = NULL) {
-    dataset <- resolve_dataset(dataset, species_id)
-    if (!is.null(dataset)) dataset <- find_species(dataset)$ensembl_dataset
-    conn <- open_database(dataset)
+connect_database <- function(org_dataset = NULL, species_id = NULL) {
+    org_dataset <- resolve_dataset(org_dataset, species_id)
+    if (!is.null(org_dataset)) {
+        org_dataset <- find_species(org_dataset)$ensembl_dataset
+    }
+    conn <- open_database(org_dataset)
     db_file <- conn@dbname
     # close the connection if the file turns out to be damaged
     ok <- FALSE
     on.exit(if (!ok) DBI::dbDisconnect(conn), add = TRUE)
-    check_database(conn, db_file, dataset)
+    check_database(conn, db_file, org_dataset)
     ok <- TRUE
     conn
 }

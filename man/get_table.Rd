@@ -4,10 +4,10 @@
 \alias{get_table}
 \title{Read a Table of a Species Database}
 \usage{
-get_table(dataset = NULL, table = NULL, species_id = NULL)
+get_table(org_dataset = NULL, table = NULL, species_id = NULL)
 }
 \arguments{
-\item{dataset}{Character. Dataset name of the species from
+\item{org_dataset}{Character. Dataset name of the species from
 \code{\link[=search_species]{search_species()}}, e.g. \code{"hsapiens_gene_ensembl"} (Human). If \code{NULL}
 (default), the species list is read (table \code{orgInfo}, as in pathdb
 0.1.0); \code{\link[=search_species]{search_species()}} is easier to use.}
@@ -16,7 +16,7 @@ get_table(dataset = NULL, table = NULL, species_id = NULL)
 Default: \code{"geneInfo"}, or \code{"orgInfo"} for the species list.}
 
 \item{species_id}{Deprecated. Species ID of pathdb 0.1.0, e.g. \code{96} for
-Human; use \code{dataset} instead (see "Species IDs" in
+Human; use \code{org_dataset} instead (see "Species IDs" in
 \link{pathdb-deprecated}).}
 }
 \value{
@@ -53,21 +53,21 @@ this table (see \code{\link[=list_tables]{list_tables()}}).}
 \examples{
 \dontshow{if (interactive() && curl::has_internet()) withAutoprint(\{ # examplesIf}
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # Tables of the Human database
-list_tables(dataset)
+list_tables(org_dataset)
 
 # Read the small tables
-geneInfo   <- get_table(dataset, "geneInfo")
-idIndex    <- get_table(dataset, "idIndex")
-categories <- get_table(dataset, "categories")
-source     <- get_table(dataset, "source")
+geneInfo   <- get_table(org_dataset, "geneInfo")
+idIndex    <- get_table(org_dataset, "idIndex")
+categories <- get_table(org_dataset, "categories")
+source     <- get_table(org_dataset, "source")
 head(geneInfo)
 
-# mapping     <- get_table(dataset, "mapping")
-# pathway     <- get_table(dataset, "pathway")
-# pathwayInfo <- get_table(dataset, "pathwayInfo")
+# mapping     <- get_table(org_dataset, "mapping")
+# pathway     <- get_table(org_dataset, "pathway")
+# pathwayInfo <- get_table(org_dataset, "pathwayInfo")
 
 # The tables mapping (5 million rows) and pathway (108 million rows)
 # are very large for Human. Use convert_id() and get_pathways() instead.

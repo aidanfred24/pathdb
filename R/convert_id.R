@@ -6,7 +6,7 @@
 #'
 #' @details
 #' * All ID types in the `mapping` table of the species can be converted;
-#'   `get_table(dataset, "idIndex")` lists them. Letter case is ignored.
+#'   `get_table(org_dataset, "idIndex")` lists them. Letter case is ignored.
 #' * Only the most common ID type in `genes` is used. IDs of other types
 #'   are reported in a message and left out.
 #' * If an ID matches several genes, one is kept. Without `data`, several
@@ -22,7 +22,7 @@
 #'   are left out.
 #' @param data Optional matrix or data frame with `genes` as row names or
 #'   in a column. If given, it is returned with the converted IDs.
-#' @param dataset Character. Dataset name of the species from
+#' @param org_dataset Character. Dataset name of the species from
 #'   [search_species()], e.g. `"hsapiens_gene_ensembl"` (Human).
 #' @param id_type Character. `"ens"` (default) for Ensembl gene IDs or
 #'   `"entrez"` for Entrez gene IDs. Not all genes have an Entrez ID, and
@@ -41,7 +41,7 @@
 #'   are Ensembl IDs.
 #' @inheritParams pathdb-deprecated
 #'
-#' @returns A data frame, or `NULL` with a message if `dataset` is missing,
+#' @returns A data frame, or `NULL` with a message if `org_dataset` is missing,
 #'   `id_type` is invalid or no ID is found.
 #'   * Without `data`: one row per converted gene, in the order of `genes`,
 #'     with the columns `id` (input ID, upper case) and `ens` or
@@ -63,30 +63,30 @@
 #' # Uses the Human database (about 1.2 GB download the first time)
 #'
 #' # Dataset name of Human, from search_species("Human")
-#' dataset <- "hsapiens_gene_ensembl"
+#' org_dataset <- "hsapiens_gene_ensembl"
 #'
 #' # Gene symbols to Ensembl gene IDs
-#' convert_id(genes = c("TP53", "BRCA1", "EGFR"), dataset = dataset)
+#' convert_id(genes = c("TP53", "BRCA1", "EGFR"), org_dataset = org_dataset)
 #'
 #' # ... or to Entrez gene IDs
-#' convert_id(genes = c("TP53", "BRCA1", "EGFR"), dataset = dataset,
+#' convert_id(genes = c("TP53", "BRCA1", "EGFR"), org_dataset = org_dataset,
 #'            id_type = "entrez")
 #'
 #' # Convert the row names (gene symbols) of the example data
 #' counts <- convert_id(genes = rownames(hypoxia_reads),
 #'                      data = hypoxia_reads,
-#'                      dataset = dataset)
+#'                      org_dataset = org_dataset)
 #' head(counts)
 #'
 #' # Genes that cannot be converted keep their own IDs;
 #' # keep_unmatched = FALSE removes them, so all row names are Ensembl IDs
 #' counts <- convert_id(genes = rownames(hypoxia_reads),
 #'                      data = hypoxia_reads,
-#'                      dataset = dataset,
+#'                      org_dataset = org_dataset,
 #'                      keep_unmatched = FALSE)
 convert_id <- function(genes,
                        data = NULL,
-                       dataset = NULL,
+                       org_dataset = NULL,
                        id_type = "ens",
                        multiple_map = c("sum", "mean", "median", "max",
                                         "max_sd"),
@@ -97,8 +97,8 @@ convert_id <- function(genes,
         is.na(keep_unmatched)) {
         stop("keep_unmatched must be TRUE or FALSE", call. = FALSE)
     }
-    dataset <- resolve_dataset(dataset, species_id)
-    if (is.null(dataset)) {
+    org_dataset <- resolve_dataset(org_dataset, species_id)
+    if (is.null(org_dataset)) {
         message("Please give a dataset name, e.g. \"hsapiens_gene_ensembl\";",
                 " find it with search_species()")
         return(NULL)
@@ -122,7 +122,7 @@ convert_id <- function(genes,
     valid_id <- which(nchar(cl_genes) > 1)
     cl_genes <- cl_genes[valid_id]
 
-    conn_db <- open_database(dataset)
+    conn_db <- open_database(org_dataset)
     on.exit(DBI::dbDisconnect(conn_db))
 
     result <- query_ids(

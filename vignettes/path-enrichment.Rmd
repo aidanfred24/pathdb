@@ -40,15 +40,15 @@ As in iDEP, we first convert the gene IDs and then clean the read counts.
 
 `convert_id()` converts the gene symbols to Ensembl IDs, the IDs of the pathway database, using the dataset name of the species from `search_species()`. As in iDEP, rows of the same gene are summed, and genes that cannot be converted keep their own IDs (see `?convert_id`).
 
-```{r dataset}
-dataset <- "hsapiens_gene_ensembl"   # Human, from search_species("Human")
+```{r org_dataset}
+org_dataset <- "hsapiens_gene_ensembl"   # Human, from search_species("Human")
 ```
 
 ```{r convert_ids, eval=FALSE}
 counts <- convert_id(
   genes = rownames(hypoxia_reads),
   data = hypoxia_reads,
-  dataset = dataset,
+  org_dataset = org_dataset,
   keep_unmatched = TRUE  # default; FALSE removes unconverted genes
 )
 ```
@@ -107,11 +107,11 @@ lengths(deg_lists)
 
 The clusterProfiler functions `enricher()` and `GSEA()` need gene sets in TERM2GENE format: one row per pathway (TERM) and gene (GENE). `T2G_prep()` makes them from the pathdb database.
 
-Giving all measured genes in `genes` keeps only the genes that could have been detected, which makes them the background. Without `genes`, all genes of the species are used. Here we use GO Biological Process (`"GOBP"`, the default); `category` can also be several categories, e.g. `c("KEGG", "GOBP")`, and `path_categories(dataset)` lists them all.
+Giving all measured genes in `genes` keeps only the genes that could have been detected, which makes them the background. Without `genes`, all genes of the species are used. Here we use GO Biological Process (`"GOBP"`, the default); `category` can also be several categories, e.g. `c("KEGG", "GOBP")`, and `path_categories(org_dataset)` lists them all.
 
 ```{r t2g_prep, eval = FALSE}
 bg_genes <- T2G_prep(
-  dataset = dataset,
+  org_dataset = org_dataset,
   category = "GOBP",
   genes = rownames(deg)
 )
@@ -213,7 +213,7 @@ arabidopsis_genes
 We make KEGG gene sets with `T2G_prep()` and test the list with `enricher()`, with the same settings as above. Here we leave out `universe`, so all genes in the gene sets are the background. For a list from an experiment, give the measured genes as `universe`, as in the ORA above.
 
 ```{r arab_ora, eval = FALSE}
-kegg_sets <- T2G_prep(dataset = "athaliana_eg_gene", category = "KEGG")
+kegg_sets <- T2G_prep(org_dataset = "athaliana_eg_gene", category = "KEGG")
 head(kegg_sets)
 
 ora <- clusterProfiler::enricher(

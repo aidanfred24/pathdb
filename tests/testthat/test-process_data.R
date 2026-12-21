@@ -64,3 +64,13 @@ test_that("process_data CPM filter equals edgeR", {
     kept <- rownames(reads)[rowSums(cpm_edger >= 0.5) >= 2]
     expect_setequal(rownames(ours), kept)
 })
+
+test_that("process_data tells how many genes are kept and removed", {
+    reads <- hypoxia_reads[1:500, ]
+    kept <- nrow(suppressMessages(process_data(reads, min_cpm = 0.5,
+                                               n_min_samples = 2)))
+    expect_message(process_data(reads, min_cpm = 0.5, n_min_samples = 2),
+                   paste0("^", kept, " of 500 genes kept .* ", 500 - kept,
+                          " genes removed for low counts"))
+    expect_equal(format_count(13038), "13,038")
+})

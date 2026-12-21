@@ -12,7 +12,7 @@
 #' "Downloads" in [connect_database()]), `pathdb_cache()` lists the files
 #' there; `clear_cache()` never deletes them, as they belong to iDEP.
 #'
-#' @param dataset Character vector. Dataset names from [search_species()]
+#' @param org_dataset Character vector. Dataset names from [search_species()]
 #'   whose database files are deleted.
 #' @param all Logical. If `TRUE`, delete all downloaded files.
 #' @param ask Logical. Ask before deleting. Default: `TRUE` in interactive
@@ -31,8 +31,8 @@
 #'
 #' \dontrun{
 #' # Delete the Human database (downloaded again when needed)
-#' dataset <- "hsapiens_gene_ensembl"
-#' clear_cache(dataset)
+#' org_dataset <- "hsapiens_gene_ensembl"
+#' clear_cache(org_dataset)
 #'
 #' # Delete everything
 #' clear_cache(all = TRUE)
@@ -62,7 +62,7 @@ pathdb_cache <- function() {
 
 #' @rdname pathdb_cache
 #' @export
-clear_cache <- function(dataset = NULL, all = FALSE, ask = interactive()) {
+clear_cache <- function(org_dataset = NULL, all = FALSE, ask = interactive()) {
     if (!is.null(idep_dir())) {
         message("Files in the iDEP database folder (IDEP_DATABASE) are ",
                 "never deleted; only pathdb's own folder is cleared")
@@ -71,13 +71,13 @@ clear_cache <- function(dataset = NULL, all = FALSE, ask = interactive()) {
     if (all) {
         files <- list.files(path, full.names = TRUE)
         files <- files[!dir.exists(files)]
-    } else if (!is.null(dataset)) {
-        files <- file.path(path, vapply(dataset, function(s) {
+    } else if (!is.null(org_dataset)) {
+        files <- file.path(path, vapply(org_dataset, function(s) {
             find_species(s)$file
         }, character(1)))
         files <- files[file.exists(files)]
     } else {
-        stop("Give dataset, or all = TRUE to delete everything",
+        stop("Give org_dataset, or all = TRUE to delete everything",
              call. = FALSE)
     }
     if (length(files) == 0) {

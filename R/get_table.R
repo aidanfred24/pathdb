@@ -24,7 +24,7 @@
 #'     this table (see [list_tables()]).}
 #' }
 #'
-#' @param dataset Character. Dataset name of the species from
+#' @param org_dataset Character. Dataset name of the species from
 #'   [search_species()], e.g. `"hsapiens_gene_ensembl"` (Human). If `NULL`
 #'   (default), the species list is read (table `orgInfo`, as in pathdb
 #'   0.1.0); [search_species()] is easier to use.
@@ -39,34 +39,34 @@
 #'
 #' @examplesIf interactive() && curl::has_internet()
 #' # Dataset name of Human, from search_species("Human")
-#' dataset <- "hsapiens_gene_ensembl"
+#' org_dataset <- "hsapiens_gene_ensembl"
 #'
 #' # Tables of the Human database
-#' list_tables(dataset)
+#' list_tables(org_dataset)
 #'
 #' # Read the small tables
-#' geneInfo   <- get_table(dataset, "geneInfo")
-#' idIndex    <- get_table(dataset, "idIndex")
-#' categories <- get_table(dataset, "categories")
-#' source     <- get_table(dataset, "source")
+#' geneInfo   <- get_table(org_dataset, "geneInfo")
+#' idIndex    <- get_table(org_dataset, "idIndex")
+#' categories <- get_table(org_dataset, "categories")
+#' source     <- get_table(org_dataset, "source")
 #' head(geneInfo)
 #'
-#' # mapping     <- get_table(dataset, "mapping")
-#' # pathway     <- get_table(dataset, "pathway")
-#' # pathwayInfo <- get_table(dataset, "pathwayInfo")
+#' # mapping     <- get_table(org_dataset, "mapping")
+#' # pathway     <- get_table(org_dataset, "pathway")
+#' # pathwayInfo <- get_table(org_dataset, "pathwayInfo")
 #'
 #' # The tables mapping (5 million rows) and pathway (108 million rows)
 #' # are very large for Human. Use convert_id() and get_pathways() instead.
 #'
-get_table <- function(dataset = NULL,
+get_table <- function(org_dataset = NULL,
                       table = NULL,
                       species_id = NULL){
-    dataset <- resolve_dataset(dataset, species_id)
-    conn <- open_database(dataset)
+    org_dataset <- resolve_dataset(org_dataset, species_id)
+    conn <- open_database(org_dataset)
     on.exit(DBI::dbDisconnect(conn = conn))
 
     if (is.null(table)) {
-        table <- if (is.null(dataset)) "orgInfo" else "geneInfo"
+        table <- if (is.null(org_dataset)) "orgInfo" else "geneInfo"
         message("No table provided, using ", table, " by default")
     } else if (!is.character(table)){
         stop("Table selection must be character type")

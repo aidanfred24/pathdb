@@ -2,7 +2,7 @@ test_that("pathway_map returns mapping table", {
     skip_if_offline()
     skip_on_cran()
 
-    pf <- suppressMessages(pathway_map(dataset = "nnaja_gene_ensembl", category = "GOBP"))
+    pf <- suppressMessages(pathway_map(org_dataset = "nnaja_gene_ensembl", category = "GOBP"))
     expect_s3_class(pf, "data.frame")
     expect_in(c("gene", "pathwayID", "category"), colnames(pf))
 })
@@ -11,7 +11,7 @@ test_that("pathway_map missing species error", {
     skip_if_offline()
     skip_on_cran()
 
-    expect_error(pathway_map(dataset = NULL))
+    expect_error(pathway_map(org_dataset = NULL))
 })
 
 test_that("pathway_map unmapped genes error", {
@@ -20,7 +20,7 @@ test_that("pathway_map unmapped genes error", {
 
     expect_error(
         suppressMessages(
-            pathway_map(dataset = "nnaja_gene_ensembl",
+            pathway_map(org_dataset = "nnaja_gene_ensembl",
                         genes = "UNMAPPED_GENE",
                         category = "GOBP")
         )
@@ -31,7 +31,7 @@ test_that("unknown category gives a warning", {
     skip_if_offline()
     skip_on_cran()
 
-    expect_warning(pathway_map(dataset = "nnaja_gene_ensembl", category = "NOT_A_CATEGORY"),
+    expect_warning(pathway_map(org_dataset = "nnaja_gene_ensembl", category = "NOT_A_CATEGORY"),
                    "not found")
 })
 

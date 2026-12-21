@@ -26,7 +26,7 @@
 #' @returns A data frame with one row per species found, or `NULL` with a
 #'   message if none is found:
 #'   \describe{
-#'     \item{dataset}{Dataset name, used by the other pathdb functions.}
+#'     \item{org_dataset}{Dataset name, used by the other pathdb functions.}
 #'     \item{name}{Species name and genome version.}
 #'     \item{taxon_id}{NCBI taxonomy ID.}
 #'     \item{academicName}{Scientific name.}
@@ -53,10 +53,10 @@
 #' search_species(9606)     # Human
 #' search_species("7955")   # Zebrafish
 #'
-#' # Pick a row and use its dataset in the next steps
-#' dataset <- "hsapiens_gene_ensembl"
-#' # list_tables(dataset)
-#' # get_genes(dataset)
+#' # Pick a row and use its org_dataset in the next steps
+#' org_dataset <- "hsapiens_gene_ensembl"
+#' # list_tables(org_dataset)
+#' # get_genes(org_dataset)
 #'
 search_species <- function(query,
                            name_type = "all"){
@@ -118,8 +118,8 @@ search_species <- function(query,
         # runs. Other releases have other IDs, which species_id would read
         # as data113 IDs, so they are not shown.
         if (db_release() == legacy_release) results$id <- ids
-        message("Pick a row and use its dataset, e.g. list_tables(\"",
-                results$dataset[1], "\")")
+        message("Pick a row and use its org_dataset, e.g. list_tables(\"",
+                results$org_dataset[1], "\")")
     }
 
     return(results)

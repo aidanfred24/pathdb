@@ -25,30 +25,30 @@ srch_academic <- quiet(search_species(query = "Homo sapiens",
 srch_taxon    <- list(human     = quiet(search_species(query = 9606)),
                       zebrafish = quiet(search_species(query = "7955")))
 
-human_tables <- list_tables(dataset = human)
-human_genes  <- head(quiet(get_table(dataset = human, table = "geneInfo")))
-id_index     <- head(get_table(dataset = human, table = "idIndex"))
-src          <- head(get_table(dataset = human,
+human_tables <- list_tables(org_dataset = human)
+human_genes  <- head(quiet(get_table(org_dataset = human, table = "geneInfo")))
+id_index     <- head(get_table(org_dataset = human, table = "idIndex"))
+src          <- head(get_table(org_dataset = human,
                                table = "source")[, c("Category", "Source",
                                                      "Version")])
-hypoxia_genes <- head(quiet(get_genes(dataset = human,
+hypoxia_genes <- head(quiet(get_genes(org_dataset = human,
                                       genes = rownames(hypoxia_reads))))
-categories    <- path_categories(dataset = human)
-hypoxia_paths <- head(quiet(get_pathways(dataset = human,
+categories    <- path_categories(org_dataset = human)
+hypoxia_paths <- head(quiet(get_pathways(org_dataset = human,
                                          genes = rownames(hypoxia_reads),
                                          category = c("GOBP"))))
-path <- quiet(get_pathways(dataset = human,
+path <- quiet(get_pathways(org_dataset = human,
                            genes = c("TP53", "BRCA1", "EGFR"),
                            category = "KEGG", keep_genes = TRUE))
 keep_genes <- head(path[, c("gene", "description")])
 
 conversion_vector <- head(quiet(convert_id(genes = rownames(hypoxia_reads),
-                                           dataset = human)))
+                                           org_dataset = human)))
 conv_entrez <- head(quiet(convert_id(genes = rownames(hypoxia_reads),
-                                     dataset = human, id_type = "entrez")))
+                                     org_dataset = human, id_type = "entrez")))
 # whole table: the vignettes clean it with process_data() when they are built
 conversion_data <- quiet(convert_id(genes = rownames(hypoxia_reads),
-                                    data = hypoxia_reads, dataset = human,
+                                    data = hypoxia_reads, org_dataset = human,
                                     multiple_map = "sum",
                                     keep_unmatched = TRUE))
 
@@ -60,9 +60,9 @@ hypoxia_deseq <- get_DEG(counts,
                          groups = c("MRS1220", "MRS1220", "vehicle", "vehicle"),
                          ref = "vehicle",
                          independent_filtering = TRUE)
-hypoxia_GOBP <- quiet(T2G_prep(dataset = human, category = "GOBP",
+hypoxia_GOBP <- quiet(T2G_prep(org_dataset = human, category = "GOBP",
                                genes = rownames(hypoxia_deseq)))
-hypoxia_T2G  <- quiet(T2G_prep(dataset = human, category = "KEGG",
+hypoxia_T2G  <- quiet(T2G_prep(org_dataset = human, category = "KEGG",
                                genes = rownames(hypoxia_deseq)))
 rownames(hypoxia_GOBP) <- NULL
 rownames(hypoxia_T2G)  <- NULL
@@ -72,7 +72,7 @@ for (x in c("hypoxia_deseq", "hypoxia_GOBP", "hypoxia_T2G"))
 
 ora_cols <- c("Description", "GeneRatio", "BgRatio", "FoldEnrichment",
               "p.adjust")
-kegg_sets <- quiet(T2G_prep(dataset = arab, category = "KEGG"))
+kegg_sets <- quiet(T2G_prep(org_dataset = arab, category = "KEGG"))
 arab_sets <- head(kegg_sets)
 arab_ora <- as.data.frame(clusterProfiler::enricher(
     gene = arabidopsis_genes, TERM2GENE = kegg_sets, pvalueCutoff = 0.1,

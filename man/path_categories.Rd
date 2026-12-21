@@ -4,14 +4,14 @@
 \alias{path_categories}
 \title{List the Pathway Categories of a Species}
 \usage{
-path_categories(dataset = NULL, species_id = NULL)
+path_categories(org_dataset = NULL, species_id = NULL)
 }
 \arguments{
-\item{dataset}{Character. Dataset name of the species from
+\item{org_dataset}{Character. Dataset name of the species from
 \code{\link[=search_species]{search_species()}}, e.g. \code{"hsapiens_gene_ensembl"} (Human).}
 
 \item{species_id}{Deprecated. Species ID of pathdb 0.1.0, e.g. \code{96} for
-Human; use \code{dataset} instead (see "Species IDs" in
+Human; use \code{org_dataset} instead (see "Species IDs" in
 \link{pathdb-deprecated}).}
 }
 \value{
@@ -30,14 +30,14 @@ sources; STRING-db species, for example, use \code{"Reactome Pathways"}.
 \examples{
 \dontshow{if (interactive() && curl::has_internet()) withAutoprint(\{ # examplesIf}
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # Pathway categories of Human
-categories <- path_categories(dataset = dataset)
+categories <- path_categories(org_dataset = org_dataset)
 head(categories)
 
 # The categories table has the same names and the size of each category
-head(get_table(dataset, "categories"))
+head(get_table(org_dataset, "categories"))
 \dontshow{\}) # examplesIf}
 }
 \seealso{
