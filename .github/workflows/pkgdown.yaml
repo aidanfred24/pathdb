@@ -20,6 +20,10 @@ jobs:
       group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      # pak picks Bioconductor 3.23 for R 4.6, whose BiocParallel 1.46.0 does
+      # not compile with BH >= 1.90 (Bioconductor/BiocParallel#290); 3.24 has
+      # the fix. Remove when Bioconductor 3.25 is released.
+      R_BIOC_VERSION: "3.24"
     permissions:
       contents: write
     steps:
