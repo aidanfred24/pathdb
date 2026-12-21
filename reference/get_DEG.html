@@ -130,7 +130,7 @@ The comparison and the number of genes with an adjusted p-value below
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># interactive() &amp;&amp; curl::has_internet() &amp;&amp; requireNamespace("DESeq2", quietly = TRUE) &amp;&amp; requireNamespace("clusterProfiler", quietly = TRUE)</span></span></span>
 <span class="r-in"><span><span class="co"># Dataset name of Human, from search_species("Human")</span></span></span>
-<span class="r-in"><span><span class="va">dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></span>
+<span class="r-in"><span><span class="va">org_dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Needs the Bioconductor packages DESeq2 and clusterProfiler:</span></span></span>
 <span class="r-in"><span><span class="co"># BiocManager::install(c("DESeq2", "clusterProfiler"))</span></span></span>
@@ -140,7 +140,7 @@ The comparison and the number of genes with an adjusted p-value below
 <span class="r-in"><span><span class="co"># that cannot be converted keep their own IDs, so their reads count in</span></span></span>
 <span class="r-in"><span><span class="co"># the normalization</span></span></span>
 <span class="r-in"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="convert_id.html">convert_id</a></span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>                     dataset <span class="op">=</span> <span class="va">dataset</span>,</span></span>
+<span class="r-in"><span>                     org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span></span>
 <span class="r-in"><span>                     data <span class="op">=</span> <span class="va">hypoxia_reads</span>,</span></span>
 <span class="r-in"><span>                     keep_unmatched <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># default; FALSE removes unconverted genes</span></span></span>
 <span class="r-in"><span></span></span>
@@ -165,7 +165,7 @@ The comparison and the number of genes with an adjusted p-value below
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/lengths.html" class="external-link">lengths</a></span><span class="op">(</span><span class="va">sig_lists</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 4. GO Biological Process gene sets of the measured genes</span></span></span>
-<span class="r-in"><span><span class="va">gene_sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="T2G_prep.html">T2G_prep</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span>,</span></span>
+<span class="r-in"><span><span class="va">gene_sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="T2G_prep.html">T2G_prep</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span></span>
 <span class="r-in"><span>                      category <span class="op">=</span> <span class="st">"GOBP"</span>,</span></span>
 <span class="r-in"><span>                      genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">gene_sets</span><span class="op">)</span></span></span>

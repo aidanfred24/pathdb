@@ -7,12 +7,12 @@ in
 ## Usage
 
 ``` r
-list_tables(dataset = NULL, species_id = NULL)
+list_tables(org_dataset = NULL, species_id = NULL)
 ```
 
 ## Arguments
 
-- dataset:
+- org_dataset:
 
   Character. Dataset name of the species from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
@@ -22,7 +22,7 @@ list_tables(dataset = NULL, species_id = NULL)
 - species_id:
 
   Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
-  `dataset` instead (see "Species IDs" in
+  `org_dataset` instead (see "Species IDs" in
   [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
@@ -42,15 +42,15 @@ Other database access:
 ``` r
 if (FALSE) { # interactive() && curl::has_internet()
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # Tables of the Human database
-list_tables(dataset)
+list_tables(org_dataset)
 
 # The source table (origin and version of the pathway data, see
 # get_table()) exists only for some species:
 # Human has one, the Indian cobra has not
-"source" %in% list_tables(dataset)
+"source" %in% list_tables(org_dataset)
 "source" %in% list_tables("nnaja_gene_ensembl")
 }
 ```

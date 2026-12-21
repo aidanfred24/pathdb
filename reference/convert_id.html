@@ -52,7 +52,7 @@ To convert the row names of a table, also give the table in <code>data</code>.</
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">convert_id</span><span class="op">(</span></span>
 <span>  <span class="va">genes</span>,</span>
 <span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  dataset <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  org_dataset <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  id_type <span class="op">=</span> <span class="st">"ens"</span>,</span>
 <span>  multiple_map <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sum"</span>, <span class="st">"mean"</span>, <span class="st">"median"</span>, <span class="st">"max"</span>, <span class="st">"max_sd"</span><span class="op">)</span>,</span>
 <span>  keep_unmatched <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -76,7 +76,7 @@ are left out.</p></dd>
 in a column. If given, it is returned with the converted IDs.</p></dd>
 
 
-<dt id="arg-dataset">dataset<a class="anchor" aria-label="anchor" href="#arg-dataset"></a></dt>
+<dt id="arg-org-dataset">org_dataset<a class="anchor" aria-label="anchor" href="#arg-org-dataset"></a></dt>
 <dd><p>Character. Dataset name of the species from
 <code><a href="search_species.html">search_species()</a></code>, e.g. <code>"hsapiens_gene_ensembl"</code> (Human).</p></dd>
 
@@ -107,13 +107,13 @@ are Ensembl IDs.</p></dd>
 
 <dt id="arg-species-id">species_id<a class="anchor" aria-label="anchor" href="#arg-species-id"></a></dt>
 <dd><p>Deprecated. Species ID of pathdb 0.1.0, e.g. <code>96</code> for
-Human; use <code>dataset</code> instead (see "Species IDs" in
+Human; use <code>org_dataset</code> instead (see "Species IDs" in
 <a href="pathdb-deprecated.html">pathdb-deprecated</a>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data frame, or <code>NULL</code> with a message if <code>dataset</code> is missing,
+    <p>A data frame, or <code>NULL</code> with a message if <code>org_dataset</code> is missing,
 <code>id_type</code> is invalid or no ID is found.</p><ul><li><p>Without <code>data</code>: one row per converted gene, in the order of <code>genes</code>,
 with the columns <code>id</code> (input ID, upper case) and <code>ens</code> or
 <code>entrezgene_id</code>.</p></li>
@@ -127,7 +127,7 @@ own ID (<code>keep_unmatched = TRUE</code>, default) or are removed
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
 <ul><li><p>All ID types in the <code>mapping</code> table of the species can be converted;
-<code>get_table(dataset, "idIndex")</code> lists them. Letter case is ignored.</p></li>
+<code>get_table(org_dataset, "idIndex")</code> lists them. Letter case is ignored.</p></li>
 <li><p>Only the most common ID type in <code>genes</code> is used. IDs of other types
 are reported in a message and left out.</p></li>
 <li><p>If an ID matches several genes, one is kept. Without <code>data</code>, several
@@ -156,26 +156,26 @@ counts first, then clean them with <code><a href="process_data.html">process_dat
 <span class="r-in"><span><span class="co"># Uses the Human database (about 1.2 GB download the first time)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Dataset name of Human, from search_species("Human")</span></span></span>
-<span class="r-in"><span><span class="va">dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></span>
+<span class="r-in"><span><span class="va">org_dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Gene symbols to Ensembl gene IDs</span></span></span>
-<span class="r-in"><span><span class="fu">convert_id</span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"TP53"</span>, <span class="st">"BRCA1"</span>, <span class="st">"EGFR"</span><span class="op">)</span>, dataset <span class="op">=</span> <span class="va">dataset</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">convert_id</span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"TP53"</span>, <span class="st">"BRCA1"</span>, <span class="st">"EGFR"</span><span class="op">)</span>, org_dataset <span class="op">=</span> <span class="va">org_dataset</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># ... or to Entrez gene IDs</span></span></span>
-<span class="r-in"><span><span class="fu">convert_id</span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"TP53"</span>, <span class="st">"BRCA1"</span>, <span class="st">"EGFR"</span><span class="op">)</span>, dataset <span class="op">=</span> <span class="va">dataset</span>,</span></span>
+<span class="r-in"><span><span class="fu">convert_id</span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"TP53"</span>, <span class="st">"BRCA1"</span>, <span class="st">"EGFR"</span><span class="op">)</span>, org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span></span>
 <span class="r-in"><span>           id_type <span class="op">=</span> <span class="st">"entrez"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Convert the row names (gene symbols) of the example data</span></span></span>
 <span class="r-in"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu">convert_id</span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                     data <span class="op">=</span> <span class="va">hypoxia_reads</span>,</span></span>
-<span class="r-in"><span>                     dataset <span class="op">=</span> <span class="va">dataset</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                     org_dataset <span class="op">=</span> <span class="va">org_dataset</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Genes that cannot be converted keep their own IDs;</span></span></span>
 <span class="r-in"><span><span class="co"># keep_unmatched = FALSE removes them, so all row names are Ensembl IDs</span></span></span>
 <span class="r-in"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu">convert_id</span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                     data <span class="op">=</span> <span class="va">hypoxia_reads</span>,</span></span>
-<span class="r-in"><span>                     dataset <span class="op">=</span> <span class="va">dataset</span>,</span></span>
+<span class="r-in"><span>                     org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span></span>
 <span class="r-in"><span>                     keep_unmatched <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>

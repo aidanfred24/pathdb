@@ -46,14 +46,14 @@ a list of IDs of any type.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">get_genes</span><span class="op">(</span>dataset <span class="op">=</span> <span class="cn">NULL</span>, genes <span class="op">=</span> <span class="cn">NULL</span>, species_id <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">get_genes</span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="cn">NULL</span>, genes <span class="op">=</span> <span class="cn">NULL</span>, species_id <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg-dataset">dataset<a class="anchor" aria-label="anchor" href="#arg-dataset"></a></dt>
+<dl><dt id="arg-org-dataset">org_dataset<a class="anchor" aria-label="anchor" href="#arg-org-dataset"></a></dt>
 <dd><p>Character. Dataset name of the species from
 <code><a href="search_species.html">search_species()</a></code>, e.g. <code>"hsapiens_gene_ensembl"</code> (Human).</p></dd>
 
@@ -65,7 +65,7 @@ a list of IDs of any type.</p>
 
 <dt id="arg-species-id">species_id<a class="anchor" aria-label="anchor" href="#arg-species-id"></a></dt>
 <dd><p>Deprecated. Species ID of pathdb 0.1.0, e.g. <code>96</code> for
-Human; use <code>dataset</code> instead (see "Species IDs" in
+Human; use <code>org_dataset</code> instead (see "Species IDs" in
 <a href="pathdb-deprecated.html">pathdb-deprecated</a>).</p></dd>
 
 </dl></div>
@@ -109,7 +109,7 @@ FiveUTR, ThreeUTR, nExons</dt>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># interactive() &amp;&amp; curl::has_internet()</span></span></span>
 <span class="r-in"><span><span class="co"># Dataset name of Human, from search_species("Human")</span></span></span>
-<span class="r-in"><span><span class="va">dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></span>
+<span class="r-in"><span><span class="va">org_dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The example data hypoxia_reads has gene symbols as row names</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span><span class="op">)</span></span></span>
@@ -117,12 +117,12 @@ FiveUTR, ThreeUTR, nExons</dt>
 <span class="r-in"><span><span class="co"># Information on these genes. Any ID type works, because the IDs are</span></span></span>
 <span class="r-in"><span><span class="co"># matched to Ensembl IDs first (see convert_id()). Column input_id shows</span></span></span>
 <span class="r-in"><span><span class="co"># the ID you gave.</span></span></span>
-<span class="r-in"><span><span class="va">genes</span> <span class="op">&lt;-</span> <span class="fu">get_genes</span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span>,</span></span>
+<span class="r-in"><span><span class="va">genes</span> <span class="op">&lt;-</span> <span class="fu">get_genes</span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span></span>
 <span class="r-in"><span>                   genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">genes</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Information on all genes of Human</span></span></span>
-<span class="r-in"><span><span class="va">all_genes</span> <span class="op">&lt;-</span> <span class="fu">get_genes</span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">all_genes</span> <span class="op">&lt;-</span> <span class="fu">get_genes</span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">all_genes</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>

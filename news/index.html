@@ -40,12 +40,12 @@
 <h2 class="pkg-version" data-toc-text="0.2.0" id="pathdb-020">pathdb 0.2.0<a class="anchor" aria-label="anchor" href="#pathdb-020"></a></h2>
 <div class="section level3">
 <h3 id="breaking-changes-and-deprecations-0-2-0">Breaking changes and deprecations<a class="anchor" aria-label="anchor" href="#breaking-changes-and-deprecations-0-2-0"></a></h3>
-<ul><li>A species is now identified by its dataset name from <code><a href="../reference/search_species.html">search_species()</a></code>, e.g. <code>dataset = "hsapiens_gene_ensembl"</code> for Human, instead of a species ID. Dataset names generally stay the same between database releases; species IDs do not.</li>
-<li>The argument <code>species_id</code> (e.g. <code>species_id = 96</code>) and numbers given as <code>dataset</code> still work but are deprecated. They are read as species IDs of pathdb 0.1.0 (release data113) and translated to the dataset name, with a warning that gives the name to use.</li>
+<ul><li>A species is now identified by its dataset name from <code><a href="../reference/search_species.html">search_species()</a></code>, e.g. <code>org_dataset = "hsapiens_gene_ensembl"</code> for Human, instead of a species ID. Dataset names generally stay the same between database releases; species IDs do not.</li>
+<li>The argument <code>species_id</code> (e.g. <code>species_id = 96</code>) and numbers given as <code>org_dataset</code> still work but are deprecated. They are read as species IDs of pathdb 0.1.0 (release data113) and translated to the dataset name, with a warning that gives the name to use.</li>
 <li>
 <code><a href="../reference/pathdb-deprecated.html">path_filter()</a></code> is deprecated (see <code>?pathdb-deprecated</code>). Use <code>get_pathways(keep_genes = TRUE)</code> or <code><a href="../reference/T2G_prep.html">T2G_prep()</a></code> instead.</li>
 <li>
-<code><a href="../reference/search_species.html">search_species()</a></code> returns five columns: <code>dataset</code>, <code>name</code>, <code>taxon_id</code>, <code>academicName</code> and <code>group</code>. A number is searched as an NCBI taxonomy ID; <code>name_type = "id"</code> (species ID of pathdb 0.1.0) is deprecated. The column <code>id</code> (species ID) is returned only with release data113, so code written for 0.1.0 that reads <code>search_species(...)$id</code> runs after <code>options(pathdb.db_version = "data113")</code>; otherwise use <code>$dataset</code>.</li>
+<code><a href="../reference/search_species.html">search_species()</a></code> returns five columns: <code>org_dataset</code>, <code>name</code>, <code>taxon_id</code>, <code>academicName</code> and <code>group</code>. A number is searched as an NCBI taxonomy ID; <code>name_type = "id"</code> (species ID of pathdb 0.1.0) is deprecated. The column <code>id</code> (species ID) is returned only with release data113, so code written for 0.1.0 that reads <code>search_species(...)$id</code> runs after <code>options(pathdb.db_version = "data113")</code>; otherwise use <code>$org_dataset</code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="database-0-2-0">Database<a class="anchor" aria-label="anchor" href="#database-0-2-0"></a></h3>
@@ -81,7 +81,7 @@
 <div class="section level3">
 <h3 id="other-changes-0-2-0">Other changes<a class="anchor" aria-label="anchor" href="#other-changes-0-2-0"></a></h3>
 <ul><li>
-<code><a href="../reference/process_data.html">process_data()</a></code> computes counts per million itself; edgeR is no longer needed.</li>
+<code><a href="../reference/process_data.html">process_data()</a></code> computes counts per million itself; edgeR is no longer needed. A message tells how many genes are kept and how many are removed for low counts.</li>
 <li>The vignettes cover the whole analysis, from read counts to enrichment (convert the IDs first, then clean the counts, as in iDEP), and the enrichment of a gene list. The ORA and GSEA run from <code>hypoxia_deseq</code> and <code>hypoxia_GOBP</code>, so they need no download.</li>
 <li>Spaces around gene IDs and pathway names in the databases are removed. In release data115 the first and last gene of each KEGG pathway are stored with a space (e.g. <code>" AT1G01090"</code>), so they were not found by <code><a href="../reference/get_pathways.html">get_pathways()</a></code> and <code><a href="../reference/T2G_prep.html">T2G_prep()</a></code> with <code>genes</code>, and counted as extra genes in the gene sets.</li>
 <li>Tests that download databases are skipped on CRAN.</li>

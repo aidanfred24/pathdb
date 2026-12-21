@@ -69,7 +69,7 @@ common name, scientific name, dataset name and taxonomy ID),
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data frame with one row per species found, or <code>NULL</code> with a
-message if none is found:</p><dl><dt>dataset</dt>
+message if none is found:</p><dl><dt>org_dataset</dt>
 <dd><p>Dataset name, used by the other pathdb functions.</p></dd>
 
 <dt>name</dt>
@@ -120,10 +120,10 @@ species IDs used by pathdb 0.1.0 do not (see <a href="pathdb-deprecated.html">pa
 <span class="r-in"><span><span class="fu">search_species</span><span class="op">(</span><span class="fl">9606</span><span class="op">)</span>     <span class="co"># Human</span></span></span>
 <span class="r-in"><span><span class="fu">search_species</span><span class="op">(</span><span class="st">"7955"</span><span class="op">)</span>   <span class="co"># Zebrafish</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Pick a row and use its dataset in the next steps</span></span></span>
-<span class="r-in"><span><span class="va">dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></span>
-<span class="r-in"><span><span class="co"># list_tables(dataset)</span></span></span>
-<span class="r-in"><span><span class="co"># get_genes(dataset)</span></span></span>
+<span class="r-in"><span><span class="co"># Pick a row and use its org_dataset in the next steps</span></span></span>
+<span class="r-in"><span><span class="va">org_dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></span>
+<span class="r-in"><span><span class="co"># list_tables(org_dataset)</span></span></span>
+<span class="r-in"><span><span class="co"># get_genes(org_dataset)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>

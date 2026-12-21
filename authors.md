@@ -2,9 +2,10 @@
 
 ## Authors
 
-- **Aidan Frederick**. Author, maintainer.
+- **Aidan Frederick**. Author.  
+  Creator of pathdb
 
-- **Jianli Qi**. Author.
+- **Jianli Qi**. Author, maintainer.
 
 - **Xijin Ge**. Funder.
 

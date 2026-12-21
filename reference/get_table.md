@@ -5,12 +5,12 @@ Reads one table of the database of a species.
 ## Usage
 
 ``` r
-get_table(dataset = NULL, table = NULL, species_id = NULL)
+get_table(org_dataset = NULL, table = NULL, species_id = NULL)
 ```
 
 ## Arguments
 
-- dataset:
+- org_dataset:
 
   Character. Dataset name of the species from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
@@ -27,7 +27,7 @@ get_table(dataset = NULL, table = NULL, species_id = NULL)
 - species_id:
 
   Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
-  `dataset` instead (see "Species IDs" in
+  `org_dataset` instead (see "Species IDs" in
   [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
@@ -91,21 +91,21 @@ Other database access:
 ``` r
 if (FALSE) { # interactive() && curl::has_internet()
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # Tables of the Human database
-list_tables(dataset)
+list_tables(org_dataset)
 
 # Read the small tables
-geneInfo   <- get_table(dataset, "geneInfo")
-idIndex    <- get_table(dataset, "idIndex")
-categories <- get_table(dataset, "categories")
-source     <- get_table(dataset, "source")
+geneInfo   <- get_table(org_dataset, "geneInfo")
+idIndex    <- get_table(org_dataset, "idIndex")
+categories <- get_table(org_dataset, "categories")
+source     <- get_table(org_dataset, "source")
 head(geneInfo)
 
-# mapping     <- get_table(dataset, "mapping")
-# pathway     <- get_table(dataset, "pathway")
-# pathwayInfo <- get_table(dataset, "pathwayInfo")
+# mapping     <- get_table(org_dataset, "mapping")
+# pathway     <- get_table(org_dataset, "pathway")
+# pathwayInfo <- get_table(org_dataset, "pathwayInfo")
 
 # The tables mapping (5 million rows) and pathway (108 million rows)
 # are very large for Human. Use convert_id() and get_pathways() instead.

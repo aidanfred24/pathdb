@@ -10,7 +10,7 @@ To convert the row names of a table, also give the table in `data`.
 convert_id(
   genes,
   data = NULL,
-  dataset = NULL,
+  org_dataset = NULL,
   id_type = "ens",
   multiple_map = c("sum", "mean", "median", "max", "max_sd"),
   keep_unmatched = TRUE,
@@ -31,7 +31,7 @@ convert_id(
   Optional matrix or data frame with `genes` as row names or in a
   column. If given, it is returned with the converted IDs.
 
-- dataset:
+- org_dataset:
 
   Character. Dataset name of the species from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
@@ -63,12 +63,12 @@ convert_id(
 - species_id:
 
   Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
-  `dataset` instead (see "Species IDs" in
+  `org_dataset` instead (see "Species IDs" in
   [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
 
-A data frame, or `NULL` with a message if `dataset` is missing,
+A data frame, or `NULL` with a message if `org_dataset` is missing,
 `id_type` is invalid or no ID is found.
 
 - Without `data`: one row per converted gene, in the order of `genes`,
@@ -84,7 +84,8 @@ A data frame, or `NULL` with a message if `dataset` is missing,
 ## Details
 
 - All ID types in the `mapping` table of the species can be converted;
-  `get_table(dataset, "idIndex")` lists them. Letter case is ignored.
+  `get_table(org_dataset, "idIndex")` lists them. Letter case is
+  ignored.
 
 - Only the most common ID type in `genes` is used. IDs of other types
   are reported in a message and left out.
@@ -120,26 +121,26 @@ if (FALSE) { # interactive() && curl::has_internet()
 # Uses the Human database (about 1.2 GB download the first time)
 
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # Gene symbols to Ensembl gene IDs
-convert_id(genes = c("TP53", "BRCA1", "EGFR"), dataset = dataset)
+convert_id(genes = c("TP53", "BRCA1", "EGFR"), org_dataset = org_dataset)
 
 # ... or to Entrez gene IDs
-convert_id(genes = c("TP53", "BRCA1", "EGFR"), dataset = dataset,
+convert_id(genes = c("TP53", "BRCA1", "EGFR"), org_dataset = org_dataset,
            id_type = "entrez")
 
 # Convert the row names (gene symbols) of the example data
 counts <- convert_id(genes = rownames(hypoxia_reads),
                      data = hypoxia_reads,
-                     dataset = dataset)
+                     org_dataset = org_dataset)
 head(counts)
 
 # Genes that cannot be converted keep their own IDs;
 # keep_unmatched = FALSE removes them, so all row names are Ensembl IDs
 counts <- convert_id(genes = rownames(hypoxia_reads),
                      data = hypoxia_reads,
-                     dataset = dataset,
+                     org_dataset = org_dataset,
                      keep_unmatched = FALSE)
 }
 ```

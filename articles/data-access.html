@@ -69,21 +69,21 @@
 
     
     
+<div class="section level2">
+<h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
+</h2>
+<p>pathdb gives R access to the bioinformatics database of <a href="https://bioinformatics.sdstate.edu/idep/" class="external-link">iDEP</a> and <a href="https://bioinformatics.sdstate.edu/go/" class="external-link">ShinyGO</a>: gene
+annotations, gene ID conversion, and pathway gene sets. Species come
+from Ensembl, NCBI, STRING-db and other sources; pathways from KEGG,
+Gene Ontology, Reactome and others. The database of a species is
+downloaded the first time it is used.</p>
+<p>Install and load pathdb:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pathdb"</span><span class="op">)</span></span>
 <span><span class="co"># or the development version:</span></span>
 <span><span class="co"># remotes::install_github("aidanfred24/pathdb")</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/aidanfred24/pathdb" class="external-link">pathdb</a></span><span class="op">)</span></span></code></pre></div>
-<div class="section level2">
-<h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
-</h2>
-<p>pathdb gives R access to the South Dakota State University (SDSU)
-database behind <a href="https://bioinformatics.sdstate.edu/idep/" class="external-link">iDEP</a> and <a href="https://bioinformatics.sdstate.edu/go/" class="external-link">ShinyGO</a>: gene
-annotations, gene ID conversion, and pathway gene sets. Species come
-from Ensembl, NCBI, STRING-db and other sources; pathways from KEGG,
-Gene Ontology, Reactome and others. The database of a species is
-downloaded the first time it is used.</p>
 <p>This vignette shows how to find a species, explore its data, and
 prepare read counts for analysis. The example data
 <code>hypoxia_reads</code> are RNA-seq read counts of Human glioblastoma
@@ -106,7 +106,8 @@ vehicle.</p>
 <span><span class="co">#&gt; A2MP1                      0</span></span>
 <span><span class="co">#&gt; A3GALT2                    1</span></span></code></pre></div>
 <p>The results shown were made with the default database release,
-data115 (15,841 species). For release data113, run
+data115 (15,841 species: 925 from Ensembl, 12,535 from STRING-db, 2,342
+from NCBI, and 39 custom species). For release data113, run
 <code>options(pathdb.db_version = "data113")</code> before any other
 pathdb function. Each function’s help page,
 e.g. <code><a href="../reference/convert_id.html">?convert_id</a></code>, lists all its arguments.</p>
@@ -138,7 +139,7 @@ describes it in detail.</p>
 <code><a href="../reference/search_species.html">search_species()</a></code> finds it:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/search_species.html">search_species</a></span><span class="op">(</span><span class="st">"Human"</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">#&gt;                   dataset</span></span>
+<pre><code><span><span class="co">#&gt;               org_dataset</span></span>
 <span><span class="co">#&gt; 1   hsapiens_gene_ensembl</span></span>
 <span><span class="co">#&gt; 2        phumanus_eg_gene</span></span>
 <span><span class="co">#&gt; 3 STRING.121224.Pediculus</span></span>
@@ -160,7 +161,7 @@ describes it in detail.</p>
 nothing matches):</p>
 <ul>
 <li>
-<code>dataset</code>: the name to give to the other pathdb
+<code>org_dataset</code>: the name to give to the other pathdb
 functions</li>
 <li>
 <code>name</code>: species name and genome version</li>
@@ -188,7 +189,7 @@ name, dataset name and, for a number, the NCBI taxonomy ID.
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/search_species.html">search_species</a></span><span class="op">(</span><span class="st">"Homo sapiens"</span>, name_type <span class="op">=</span> <span class="st">"academic"</span><span class="op">)</span>   <span class="co"># scientific name</span></span>
 <span><span class="fu"><a href="../reference/search_species.html">search_species</a></span><span class="op">(</span><span class="fl">9606</span><span class="op">)</span>                                     <span class="co"># taxonomy ID: Human</span></span>
 <span><span class="fu"><a href="../reference/search_species.html">search_species</a></span><span class="op">(</span><span class="st">"7955"</span><span class="op">)</span>                                   <span class="co"># Zebrafish</span></span></code></pre></div>
-<pre><code><span><span class="co">#&gt;                 dataset                   name taxon_id academicName</span></span>
+<pre><code><span><span class="co">#&gt;             org_dataset                   name taxon_id academicName</span></span>
 <span><span class="co">#&gt; 1 hsapiens_gene_ensembl Human genes GRCh38.p14     9606 homo sapiens</span></span>
 <span><span class="co">#&gt; 2      STRING.9606.Homo    Homo sapiens, Human     9606 Homo sapiens</span></span>
 <span><span class="co">#&gt; 3        NCBI.9606.Homo      human, GRCh38.p14     9606 Homo sapiens</span></span>
@@ -196,7 +197,7 @@ name, dataset name and, for a number, the NCBI taxonomy ID.
 <span><span class="co">#&gt; 1      ENSEMBL</span></span>
 <span><span class="co">#&gt; 2  STRINGv12.0</span></span>
 <span><span class="co">#&gt; 3 NCBI.6.15.26</span></span>
-<span><span class="co">#&gt;                 dataset                   name taxon_id academicName</span></span>
+<span><span class="co">#&gt;             org_dataset                   name taxon_id academicName</span></span>
 <span><span class="co">#&gt; 1 hsapiens_gene_ensembl Human genes GRCh38.p14     9606 homo sapiens</span></span>
 <span><span class="co">#&gt; 2      STRING.9606.Homo    Homo sapiens, Human     9606 Homo sapiens</span></span>
 <span><span class="co">#&gt; 3        NCBI.9606.Homo      human, GRCh38.p14     9606 Homo sapiens</span></span>
@@ -204,14 +205,14 @@ name, dataset name and, for a number, the NCBI taxonomy ID.
 <span><span class="co">#&gt; 1      ENSEMBL</span></span>
 <span><span class="co">#&gt; 2  STRINGv12.0</span></span>
 <span><span class="co">#&gt; 3 NCBI.6.15.26</span></span>
-<span><span class="co">#&gt;               dataset                   name taxon_id academicName        group</span></span>
+<span><span class="co">#&gt;           org_dataset                   name taxon_id academicName        group</span></span>
 <span><span class="co">#&gt; 1 drerio_gene_ensembl Zebrafish genes GRCz11     7955  danio rerio      ENSEMBL</span></span>
 <span><span class="co">#&gt; 2   STRING.7955.Danio Danio rerio, Zebrafish     7955  Danio rerio  STRINGv12.0</span></span>
 <span><span class="co">#&gt; 3     NCBI.7955.Danio    zebrafish, GRCz12tu     7955  Danio rerio NCBI.6.15.26</span></span></code></pre>
 <p>We save the dataset name for the rest of this vignette. Dataset names
 mostly stay the same between database releases.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">org_dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="exploring-a-species-database">Exploring a Species Database<a class="anchor" aria-label="anchor" href="#exploring-a-species-database"></a>
@@ -225,7 +226,7 @@ species such as Human; see “Database Files” below.</p>
 <p><code><a href="../reference/list_tables.html">list_tables()</a></code> lists the tables of a species
 database:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/list_tables.html">list_tables</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/list_tables.html">list_tables</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt; [1] "categories"  "geneInfo"    "idIndex"     "mapping"     "pathway"    </span></span>
 <span><span class="co">#&gt; [6] "pathwayInfo" "source"</span></span></code></pre>
 <table class="table">
@@ -276,7 +277,7 @@ species only).</td>
 and <code><a href="../reference/list_tables.html">list_tables()</a></code> use the species list (table
 <code>orgInfo</code>).</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">gene_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_table.html">get_table</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span>, table <span class="op">=</span> <span class="st">"geneInfo"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">gene_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_table.html">get_table</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span>, table <span class="op">=</span> <span class="st">"geneInfo"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">gene_info</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ensembl_gene_id"</span>, <span class="st">"symbol"</span>, <span class="st">"chromosome_name"</span>,</span>
 <span>                 <span class="st">"start_position"</span>, <span class="st">"gene_biotype"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt;   ensembl_gene_id symbol  chromosome_name start_position   gene_biotype</span></span>
@@ -290,9 +291,9 @@ and <code><a href="../reference/list_tables.html">list_tables()</a></code> use t
 (the ID types that can be converted) and <code>source</code> (source and
 version of each pathway collection; not all species have it).</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/get_table.html">get_table</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span>, table <span class="op">=</span> <span class="st">"idIndex"</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/get_table.html">get_table</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span>, table <span class="op">=</span> <span class="st">"idIndex"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">src</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_table.html">get_table</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span>, table <span class="op">=</span> <span class="st">"source"</span><span class="op">)</span></span>
+<span><span class="va">src</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_table.html">get_table</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span>, table <span class="op">=</span> <span class="st">"source"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">src</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Category"</span>, <span class="st">"Source"</span>, <span class="st">"Version"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt;   id                        idType</span></span>
 <span><span class="co">#&gt; 1  1               ensembl_gene_id</span></span>
@@ -322,7 +323,7 @@ given as any ID type; the column <code>input_id</code> shows the ID that
 was given. Without <code>genes</code>, all genes of the species are
 returned.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">gene_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_genes.html">get_genes</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span>, genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">gene_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_genes.html">get_genes</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span>, genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">gene_info</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt;   input_id ensembl_gene_id   band chromosome_name start_position</span></span>
 <span><span class="co">#&gt; 1     A1BG ENSG00000121410 q13.43              19       58345178</span></span>
@@ -336,7 +337,7 @@ species (e.g. KEGG, GOBP, GOCC). The category names are used for the
 <code>category</code> argument of <code><a href="../reference/get_pathways.html">get_pathways()</a></code> and
 <code><a href="../reference/T2G_prep.html">T2G_prep()</a></code>.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">categories</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/path_categories.html">path_categories</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">categories</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/path_categories.html">path_categories</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">categories</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">categories</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt;                                          category</span></span>
@@ -358,7 +359,7 @@ description, number of genes (<code>n</code>), web link
 (<code>memo</code>) and GO level (<code>golevel</code>). Reading only
 the categories you need is much faster.</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">path_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pathways.html">get_pathways</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span>,</span>
+<code class="sourceCode R"><span><span class="va">path_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pathways.html">get_pathways</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span>
 <span>                          genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>,</span>
 <span>                          category <span class="op">=</span> <span class="st">"GOBP"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">path_info</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"category"</span>, <span class="st">"description"</span>, <span class="st">"n"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
@@ -373,7 +374,7 @@ the categories you need is much faster.</p>
 one row per gene and pathway, so we can see which gene is in which
 pathway:</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pathways.html">get_pathways</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">dataset</span>,</span>
+<code class="sourceCode R"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pathways.html">get_pathways</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span>
 <span>                     genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"TP53"</span>, <span class="st">"BRCA1"</span>, <span class="st">"EGFR"</span><span class="op">)</span>,</span>
 <span>                     category <span class="op">=</span> <span class="st">"KEGG"</span>,</span>
 <span>                     keep_genes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -401,7 +402,7 @@ and left out.</p>
 <p>Given only gene IDs, <code><a href="../reference/convert_id.html">convert_id()</a></code> returns a table of the
 input IDs (<code>id</code>) and Ensembl IDs (<code>ens</code>):</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">conv_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/convert_id.html">convert_id</a></span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>, dataset <span class="op">=</span> <span class="va">dataset</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">conv_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/convert_id.html">convert_id</a></span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>, org_dataset <span class="op">=</span> <span class="va">org_dataset</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">conv_table</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt;        id             ens</span></span>
 <span><span class="co">#&gt; 1    A1BG ENSG00000121410</span></span>
@@ -416,7 +417,7 @@ IDs are useful for tools that need them,
 e.g. <code><a href="https://rdrr.io/pkg/clusterProfiler/man/enrichKEGG.html" class="external-link">clusterProfiler::enrichKEGG()</a></code>; the pathdb functions
 use Ensembl IDs.</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">conv_entrez</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/convert_id.html">convert_id</a></span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>, dataset <span class="op">=</span> <span class="va">dataset</span>,</span>
+<code class="sourceCode R"><span><span class="va">conv_entrez</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/convert_id.html">convert_id</a></span><span class="op">(</span>genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>, org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span>
 <span>                          id_type <span class="op">=</span> <span class="st">"entrez"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">conv_entrez</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt;        id entrezgene_id</span></span>
@@ -448,7 +449,7 @@ so their reads count in the normalization, as in iDEP
 <code class="sourceCode R"><span><span class="va">hypoxia_conv</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/convert_id.html">convert_id</a></span><span class="op">(</span></span>
 <span>  genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">hypoxia_reads</span>,</span>
-<span>  dataset <span class="op">=</span> <span class="va">dataset</span>,</span>
+<span>  org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span>
 <span>  multiple_map <span class="op">=</span> <span class="st">"sum"</span>,  <span class="co"># or "mean", "median", "max", "max_sd"</span></span>
 <span>  keep_unmatched <span class="op">=</span> <span class="cn">TRUE</span>  <span class="co"># default; FALSE removes genes that cannot be converted</span></span>
 <span><span class="op">)</span></span>
@@ -496,6 +497,7 @@ samples (iDEP’s default is 1).</p>
 <span>  min_cpm <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  n_min_samples <span class="op">=</span> <span class="fl">2</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; 13,108 of 35,237 genes kept (at least 0.5 counts per million in at least 2 samples); 22,129 genes removed for low counts.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">processed_data</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 13108</span></span></code></pre></div>
@@ -537,7 +539,7 @@ arguments give a warning and may be removed later:</p>
 <code><a href="../reference/T2G_prep.html">T2G_prep()</a></code>.</li>
 <li>
 <code>species_id</code> (e.g. <code>species_id = 96</code> for
-Human): use <code>dataset</code>, the name from
+Human): use <code>org_dataset</code>, the name from
 <code><a href="../reference/search_species.html">search_species()</a></code>. Species IDs differ between releases (in
 data115, 96 is not Human), so a species ID is read as a data113 ID and
 translated to its dataset name, shown in the warning.</li>

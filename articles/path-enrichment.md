@@ -63,7 +63,7 @@ converted keep their own IDs (see
 
 ``` r
 
-dataset <- "hsapiens_gene_ensembl"   # Human, from search_species("Human")
+org_dataset <- "hsapiens_gene_ensembl"   # Human, from search_species("Human")
 ```
 
 ``` r
@@ -71,7 +71,7 @@ dataset <- "hsapiens_gene_ensembl"   # Human, from search_species("Human")
 counts <- convert_id(
   genes = rownames(hypoxia_reads),
   data = hypoxia_reads,
-  dataset = dataset,
+  org_dataset = org_dataset,
   keep_unmatched = TRUE  # default; FALSE removes unconverted genes
 )
 ```
@@ -89,6 +89,7 @@ counts <- process_data(
   min_cpm = 0.5,
   n_min_samples = 2
 )
+#> 13,108 of 35,237 genes kept (at least 0.5 counts per million in at least 2 samples); 22,129 genes removed for low counts.
 dim(counts)
 #> [1] 13108     4
 # converted to Ensembl IDs; the others keep their own IDs
@@ -173,12 +174,13 @@ Giving all measured genes in `genes` keeps only the genes that could
 have been detected, which makes them the background. Without `genes`,
 all genes of the species are used. Here we use GO Biological Process
 (`"GOBP"`, the default); `category` can also be several categories,
-e.g. `c("KEGG", "GOBP")`, and `path_categories(dataset)` lists them all.
+e.g. `c("KEGG", "GOBP")`, and `path_categories(org_dataset)` lists them
+all.
 
 ``` r
 
 bg_genes <- T2G_prep(
-  dataset = dataset,
+  org_dataset = org_dataset,
   category = "GOBP",
   genes = rownames(deg)
 )
@@ -367,7 +369,7 @@ background. For a list from an experiment, give the measured genes as
 
 ``` r
 
-kegg_sets <- T2G_prep(dataset = "athaliana_eg_gene", category = "KEGG")
+kegg_sets <- T2G_prep(org_dataset = "athaliana_eg_gene", category = "KEGG")
 head(kegg_sets)
 
 ora <- clusterProfiler::enricher(

@@ -6,12 +6,12 @@ a list of IDs of any type.
 ## Usage
 
 ``` r
-get_genes(dataset = NULL, genes = NULL, species_id = NULL)
+get_genes(org_dataset = NULL, genes = NULL, species_id = NULL)
 ```
 
 ## Arguments
 
-- dataset:
+- org_dataset:
 
   Character. Dataset name of the species from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
@@ -26,7 +26,7 @@ get_genes(dataset = NULL, genes = NULL, species_id = NULL)
 - species_id:
 
   Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
-  `dataset` instead (see "Species IDs" in
+  `org_dataset` instead (see "Species IDs" in
   [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
@@ -75,7 +75,7 @@ Other genes and IDs:
 ``` r
 if (FALSE) { # interactive() && curl::has_internet()
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # The example data hypoxia_reads has gene symbols as row names
 head(rownames(hypoxia_reads))
@@ -83,12 +83,12 @@ head(rownames(hypoxia_reads))
 # Information on these genes. Any ID type works, because the IDs are
 # matched to Ensembl IDs first (see convert_id()). Column input_id shows
 # the ID you gave.
-genes <- get_genes(dataset = dataset,
+genes <- get_genes(org_dataset = org_dataset,
                    genes = rownames(hypoxia_reads))
 head(genes)
 
 # Information on all genes of Human
-all_genes <- get_genes(dataset = dataset)
+all_genes <- get_genes(org_dataset = org_dataset)
 head(all_genes)
 }
 ```

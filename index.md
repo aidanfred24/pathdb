@@ -1,7 +1,7 @@
 # pathdb
 
-**pathdb** is an R package designed to facilitate access to the South
-Dakota State University (SDSU) bioinformatics database used in
+**pathdb** is an R package designed to facilitate access to the
+bioinformatics database of
 [iDEP](https://bioinformatics.sdstate.edu/idep/) and
 [ShinyGO](https://bioinformatics.sdstate.edu/go/), and to perform
 essential data preparation tasks for gene expression analysis.
@@ -52,13 +52,13 @@ library(pathdb)
 
 # 1. Check if your species is supported and get its dataset name
 search_species("Human")
-dataset <- "hsapiens_gene_ensembl"   # Dataset for Human from Ensembl
+org_dataset <- "hsapiens_gene_ensembl"   # Dataset for Human from Ensembl
 
 # 2. Standardize gene IDs in your expression data
 clean_data <- convert_id(
   genes = rownames(hypoxia_reads),
   data = hypoxia_reads,
-  dataset = dataset
+  org_dataset = org_dataset
 )
 
 # 3. Process data for downstream analysis
@@ -71,7 +71,7 @@ processed_data <- process_data(
 
 # 4. Retrieve pathways for your genes of interest
 pathways <- get_pathways(
-  dataset = dataset,
+  org_dataset = org_dataset,
   genes = rownames(processed_data),
   category = "GOBP"
 )

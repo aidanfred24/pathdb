@@ -7,12 +7,17 @@ version.
 ## Usage
 
 ``` r
-path_filter(dataset = NULL, genes = NULL, category = "GOBP", species_id = NULL)
+path_filter(
+  org_dataset = NULL,
+  genes = NULL,
+  category = "GOBP",
+  species_id = NULL
+)
 ```
 
 ## Arguments
 
-- dataset:
+- org_dataset:
 
   Character. Dataset name of the species from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
@@ -32,7 +37,7 @@ path_filter(dataset = NULL, genes = NULL, category = "GOBP", species_id = NULL)
 - species_id:
 
   Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
-  `dataset` instead (see "Species IDs" in pathdb-deprecated).
+  `org_dataset` instead (see "Species IDs" in pathdb-deprecated).
 
 ## Value
 
@@ -49,9 +54,9 @@ the columns `gene` (Ensembl gene ID), `pathwayID` and `category`.
   for gene sets.
 
 - The argument `species_id` (e.g. `species_id = 96` for Human): use
-  `dataset` with the dataset name from
+  `org_dataset` with the dataset name from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
-  e.g. `dataset = "hsapiens_gene_ensembl"`.
+  e.g. `org_dataset = "hsapiens_gene_ensembl"`.
 
 To run code written for pathdb 0.1.0 unchanged, set
 `options(pathdb.db_version = "data113")` at its start: pathdb then uses
@@ -65,7 +70,7 @@ Human).
 pathdb 0.1.0 identified a species by its ID in database release data113.
 Species IDs differ between releases (in data115, the default, 96 is not
 Human), so a species ID, given as `species_id` or as a number in
-`dataset`, is always read as an ID of data113 and translated to its
+`org_dataset`, is always read as an ID of data113 and translated to its
 dataset name; the warning shows that name. Dataset names generally stay
 the same between releases. The data113 species list (a 20 MB download)
 is downloaded once if needed.

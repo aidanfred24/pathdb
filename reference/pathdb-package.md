@@ -1,9 +1,9 @@
 # pathdb: Comprehensive Database for Pathway Enrichment Analysis
 
-pathdb gives R access to the gene and pathway database behind iDEP and
-ShinyGO (South Dakota State University): gene annotations, gene ID
-conversion, and pathway gene sets. The database of a species is
-downloaded the first time it is used.
+pathdb gives R access to the bioinformatics database of the iDEP and
+ShinyGO web applications: gene annotations, gene ID conversion, and
+pathway gene sets. The database of a species is downloaded the first
+time it is used.
 
 The species come from Ensembl, the National Center for Biotechnology
 Information (NCBI), the STRING database of protein-protein interactions
@@ -141,13 +141,14 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Aidan Frederick <Aidan.Frederick@sdstate.edu>
+**Maintainer**: Jianli Qi <Jianli.Qi@sdstate.edu>
 
 Authors:
 
-- Aidan Frederick <Aidan.Frederick@sdstate.edu>
-
 - Jianli Qi <Jianli.Qi@sdstate.edu>
+
+- Aidan Frederick <aidan.frederick@jacks.sdstate.edu> (Creator of
+  pathdb)
 
 Other contributors:
 

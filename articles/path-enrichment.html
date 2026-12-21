@@ -127,12 +127,12 @@ from <code><a href="../reference/search_species.html">search_species()</a></code
 are summed, and genes that cannot be converted keep their own IDs (see
 <code><a href="../reference/convert_id.html">?convert_id</a></code>).</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span>   <span class="co"># Human, from search_species("Human")</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">org_dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span>   <span class="co"># Human, from search_species("Human")</span></span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/convert_id.html">convert_id</a></span><span class="op">(</span></span>
 <span>  genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">hypoxia_reads</span>,</span>
-<span>  dataset <span class="op">=</span> <span class="va">dataset</span>,</span>
+<span>  org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span>
 <span>  keep_unmatched <span class="op">=</span> <span class="cn">TRUE</span>  <span class="co"># default; FALSE removes unconverted genes</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="../reference/process_data.html">process_data()</a></code> then replaces missing values
@@ -146,6 +146,7 @@ in at least <code>n_min_samples</code> samples.</p>
 <span>  min_cpm <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  n_min_samples <span class="op">=</span> <span class="fl">2</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; 13,108 of 35,237 genes kept (at least 0.5 counts per million in at least 2 samples); 22,129 genes removed for low counts.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 13108     4</span></span>
 <span><span class="co"># converted to Ensembl IDs; the others keep their own IDs</span></span>
@@ -220,10 +221,10 @@ that could have been detected, which makes them the background. Without
 Biological Process (<code>"GOBP"</code>, the default);
 <code>category</code> can also be several categories,
 e.g. <code>c("KEGG", "GOBP")</code>, and
-<code>path_categories(dataset)</code> lists them all.</p>
+<code>path_categories(org_dataset)</code> lists them all.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bg_genes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/T2G_prep.html">T2G_prep</a></span><span class="op">(</span></span>
-<span>  dataset <span class="op">=</span> <span class="va">dataset</span>,</span>
+<span>  org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span>
 <span>  category <span class="op">=</span> <span class="st">"GOBP"</span>,</span>
 <span>  genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">deg</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -393,7 +394,7 @@ leave out <code>universe</code>, so all genes in the gene sets are the
 background. For a list from an experiment, give the measured genes as
 <code>universe</code>, as in the ORA above.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">kegg_sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/T2G_prep.html">T2G_prep</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="st">"athaliana_eg_gene"</span>, category <span class="op">=</span> <span class="st">"KEGG"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">kegg_sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/T2G_prep.html">T2G_prep</a></span><span class="op">(</span>org_dataset <span class="op">=</span> <span class="st">"athaliana_eg_gene"</span>, category <span class="op">=</span> <span class="st">"KEGG"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">kegg_sets</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">ora</span> <span class="op">&lt;-</span> <span class="fu">clusterProfiler</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/clusterProfiler/man/enricher.html" class="external-link">enricher</a></span><span class="op">(</span></span>

@@ -11,7 +11,7 @@ for example with DESeq2. The steps are:
 
 4.  Remove genes with low counts: a gene is kept if its counts per
     million (CPM) are at least `min_cpm` in at least `n_min_samples`
-    samples.
+    samples. A message tells how many genes are kept and removed.
 
 5.  If `rescale = TRUE` and some counts exceed 2 billion, divide all
     counts by a common factor.
@@ -95,6 +95,7 @@ counts <- process_data(data = hypoxia_reads,
                        missing_value = "geneMedian",
                        min_cpm = 0.5,
                        n_min_samples = 2)
+#> 13,108 of 35,238 genes kept (at least 0.5 counts per million in at least 2 samples); 22,130 genes removed for low counts.
 dim(counts)
 #> [1] 13108     4
 head(counts)

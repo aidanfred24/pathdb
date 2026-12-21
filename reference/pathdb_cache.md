@@ -9,12 +9,12 @@ is next needed.
 ``` r
 pathdb_cache()
 
-clear_cache(dataset = NULL, all = FALSE, ask = interactive())
+clear_cache(org_dataset = NULL, all = FALSE, ask = interactive())
 ```
 
 ## Arguments
 
-- dataset:
+- org_dataset:
 
   Character vector. Dataset names from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md)
@@ -65,8 +65,8 @@ pathdb_cache()
 
 if (FALSE) { # \dontrun{
 # Delete the Human database (downloaded again when needed)
-dataset <- "hsapiens_gene_ensembl"
-clear_cache(dataset)
+org_dataset <- "hsapiens_gene_ensembl"
+clear_cache(org_dataset)
 
 # Delete everything
 clear_cache(all = TRUE)

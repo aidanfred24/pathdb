@@ -1,5 +1,17 @@
 # Database Access and Preparation
 
+## Introduction
+
+pathdb gives R access to the bioinformatics database of
+[iDEP](https://bioinformatics.sdstate.edu/idep/) and
+[ShinyGO](https://bioinformatics.sdstate.edu/go/): gene annotations,
+gene ID conversion, and pathway gene sets. Species come from Ensembl,
+NCBI, STRING-db and other sources; pathways from KEGG, Gene Ontology,
+Reactome and others. The database of a species is downloaded the first
+time it is used.
+
+Install and load pathdb:
+
 ``` r
 
 install.packages("pathdb")
@@ -11,16 +23,6 @@ install.packages("pathdb")
 
 library(pathdb)
 ```
-
-## Introduction
-
-pathdb gives R access to the South Dakota State University (SDSU)
-database behind [iDEP](https://bioinformatics.sdstate.edu/idep/) and
-[ShinyGO](https://bioinformatics.sdstate.edu/go/): gene annotations,
-gene ID conversion, and pathway gene sets. Species come from Ensembl,
-NCBI, STRING-db and other sources; pathways from KEGG, Gene Ontology,
-Reactome and others. The database of a species is downloaded the first
-time it is used.
 
 This vignette shows how to find a species, explore its data, and prepare
 read counts for analysis. The example data `hypoxia_reads` are RNA-seq
@@ -47,7 +49,8 @@ head(hypoxia_reads)
 ```
 
 The results shown were made with the default database release, data115
-(15,841 species). For release data113, run
+(15,841 species: 925 from Ensembl, 12,535 from STRING-db, 2,342 from
+NCBI, and 39 custom species). For release data113, run
 `options(pathdb.db_version = "data113")` before any other pathdb
 function. Each function’s help page,
 e.g. [`?convert_id`](https://aidanfred24.github.io/pathdb/reference/convert_id.md),
@@ -81,7 +84,7 @@ finds it:
 search_species("Human")
 ```
 
-    #>                   dataset
+    #>               org_dataset
     #> 1   hsapiens_gene_ensembl
     #> 2        phumanus_eg_gene
     #> 3 STRING.121224.Pediculus
@@ -102,7 +105,7 @@ search_species("Human")
 
 The result has one row per species found (`NULL` if nothing matches):
 
-- `dataset`: the name to give to the other pathdb functions
+- `org_dataset`: the name to give to the other pathdb functions
 - `name`: species name and genome version
 - `taxon_id`: NCBI taxonomy ID
 - `academicName`: scientific name
@@ -127,7 +130,7 @@ search_species(9606)                                     # taxonomy ID: Human
 search_species("7955")                                   # Zebrafish
 ```
 
-    #>                 dataset                   name taxon_id academicName
+    #>             org_dataset                   name taxon_id academicName
     #> 1 hsapiens_gene_ensembl Human genes GRCh38.p14     9606 homo sapiens
     #> 2      STRING.9606.Homo    Homo sapiens, Human     9606 Homo sapiens
     #> 3        NCBI.9606.Homo      human, GRCh38.p14     9606 Homo sapiens
@@ -135,7 +138,7 @@ search_species("7955")                                   # Zebrafish
     #> 1      ENSEMBL
     #> 2  STRINGv12.0
     #> 3 NCBI.6.15.26
-    #>                 dataset                   name taxon_id academicName
+    #>             org_dataset                   name taxon_id academicName
     #> 1 hsapiens_gene_ensembl Human genes GRCh38.p14     9606 homo sapiens
     #> 2      STRING.9606.Homo    Homo sapiens, Human     9606 Homo sapiens
     #> 3        NCBI.9606.Homo      human, GRCh38.p14     9606 Homo sapiens
@@ -143,7 +146,7 @@ search_species("7955")                                   # Zebrafish
     #> 1      ENSEMBL
     #> 2  STRINGv12.0
     #> 3 NCBI.6.15.26
-    #>               dataset                   name taxon_id academicName        group
+    #>           org_dataset                   name taxon_id academicName        group
     #> 1 drerio_gene_ensembl Zebrafish genes GRCz11     7955  danio rerio      ENSEMBL
     #> 2   STRING.7955.Danio Danio rerio, Zebrafish     7955  Danio rerio  STRINGv12.0
     #> 3     NCBI.7955.Danio    zebrafish, GRCz12tu     7955  Danio rerio NCBI.6.15.26
@@ -153,7 +156,7 @@ mostly stay the same between database releases.
 
 ``` r
 
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 ```
 
 ## Exploring a Species Database
@@ -169,7 +172,7 @@ lists the tables of a species database:
 
 ``` r
 
-list_tables(dataset = dataset)
+list_tables(org_dataset = org_dataset)
 ```
 
     #> [1] "categories"  "geneInfo"    "idIndex"     "mapping"     "pathway"    
@@ -194,7 +197,7 @@ use the species list (table `orgInfo`).
 
 ``` r
 
-gene_info <- get_table(dataset = dataset, table = "geneInfo")
+gene_info <- get_table(org_dataset = org_dataset, table = "geneInfo")
 head(gene_info[, c("ensembl_gene_id", "symbol", "chromosome_name",
                  "start_position", "gene_biotype")])
 ```
@@ -213,9 +216,9 @@ collection; not all species have it).
 
 ``` r
 
-head(get_table(dataset = dataset, table = "idIndex"))
+head(get_table(org_dataset = org_dataset, table = "idIndex"))
 
-src <- get_table(dataset = dataset, table = "source")
+src <- get_table(org_dataset = org_dataset, table = "source")
 head(src[, c("Category", "Source", "Version")])
 ```
 
@@ -251,7 +254,7 @@ genes of the species are returned.
 
 ``` r
 
-gene_info <- get_genes(dataset = dataset, genes = rownames(hypoxia_reads))
+gene_info <- get_genes(org_dataset = org_dataset, genes = rownames(hypoxia_reads))
 head(gene_info[, 1:5])
 ```
 
@@ -272,7 +275,7 @@ and
 
 ``` r
 
-categories <- path_categories(dataset = dataset)
+categories <- path_categories(org_dataset = org_dataset)
 head(categories, n = 10)
 nrow(categories)
 ```
@@ -298,7 +301,7 @@ name, description, number of genes (`n`), web link (`memo`) and GO level
 
 ``` r
 
-path_info <- get_pathways(dataset = dataset,
+path_info <- get_pathways(org_dataset = org_dataset,
                           genes = rownames(hypoxia_reads),
                           category = "GOBP")
 head(path_info[, c("category", "description", "n")])
@@ -317,7 +320,7 @@ pathway, so we can see which gene is in which pathway:
 
 ``` r
 
-path <- get_pathways(dataset = dataset,
+path <- get_pathways(org_dataset = org_dataset,
                      genes = c("TP53", "BRCA1", "EGFR"),
                      category = "KEGG",
                      keep_genes = TRUE)
@@ -352,7 +355,7 @@ returns a table of the input IDs (`id`) and Ensembl IDs (`ens`):
 
 ``` r
 
-conv_table <- convert_id(genes = rownames(hypoxia_reads), dataset = dataset)
+conv_table <- convert_id(genes = rownames(hypoxia_reads), org_dataset = org_dataset)
 head(conv_table)
 ```
 
@@ -372,7 +375,7 @@ the pathdb functions use Ensembl IDs.
 
 ``` r
 
-conv_entrez <- convert_id(genes = rownames(hypoxia_reads), dataset = dataset,
+conv_entrez <- convert_id(genes = rownames(hypoxia_reads), org_dataset = org_dataset,
                           id_type = "entrez")
 head(conv_entrez)
 ```
@@ -405,7 +408,7 @@ returns the data with Ensembl IDs as row names (with
 hypoxia_conv <- convert_id(
   genes = rownames(hypoxia_reads),
   data = hypoxia_reads,
-  dataset = dataset,
+  org_dataset = org_dataset,
   multiple_map = "sum",  # or "mean", "median", "max", "max_sd"
   keep_unmatched = TRUE  # default; FALSE removes genes that cannot be converted
 )
@@ -455,6 +458,7 @@ processed_data <- process_data(
   min_cpm = 0.5,
   n_min_samples = 2
 )
+#> 13,108 of 35,237 genes kept (at least 0.5 counts per million in at least 2 samples); 22,129 genes removed for low counts.
 
 nrow(processed_data)
 #> [1] 13108
@@ -498,8 +502,8 @@ arguments give a warning and may be removed later:
 - [`path_filter()`](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md):
   use `get_pathways(keep_genes = TRUE)` or
   [`T2G_prep()`](https://aidanfred24.github.io/pathdb/reference/T2G_prep.md).
-- `species_id` (e.g. `species_id = 96` for Human): use `dataset`, the
-  name from
+- `species_id` (e.g. `species_id = 96` for Human): use `org_dataset`,
+  the name from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md).
   Species IDs differ between releases (in data115, 96 is not Human), so
   a species ID is read as a data113 ID and translated to its dataset

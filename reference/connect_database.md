@@ -7,12 +7,12 @@ other pathdb functions open the database themselves.
 ## Usage
 
 ``` r
-connect_database(dataset = NULL, species_id = NULL)
+connect_database(org_dataset = NULL, species_id = NULL)
 ```
 
 ## Arguments
 
-- dataset:
+- org_dataset:
 
   Character. Dataset name of the species from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
@@ -22,7 +22,7 @@ connect_database(dataset = NULL, species_id = NULL)
 - species_id:
 
   Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
-  `dataset` instead (see "Species IDs" in
+  `org_dataset` instead (see "Species IDs" in
   [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value

@@ -10,7 +10,7 @@ and
 
 ``` r
 T2G_prep(
-  dataset = NULL,
+  org_dataset = NULL,
   category = "GOBP",
   genes = NULL,
   term = c("description", "id"),
@@ -20,7 +20,7 @@ T2G_prep(
 
 ## Arguments
 
-- dataset:
+- org_dataset:
 
   Character. Dataset name of the species from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
@@ -53,7 +53,7 @@ T2G_prep(
 - species_id:
 
   Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
-  `dataset` instead (see "Species IDs" in
+  `org_dataset` instead (see "Species IDs" in
   [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
@@ -85,19 +85,19 @@ if (FALSE) { # interactive() && curl::has_internet()
 # Uses the Human database (about 1.2 GB download the first time)
 
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # KEGG gene sets of Human
-gene_sets <- T2G_prep(dataset = dataset, category = "KEGG")
+gene_sets <- T2G_prep(org_dataset = org_dataset, category = "KEGG")
 head(gene_sets)
 
 # Only the genes measured in hypoxia_reads (the background)
-gene_sets <- T2G_prep(dataset = dataset, category = "KEGG",
+gene_sets <- T2G_prep(org_dataset = org_dataset, category = "KEGG",
                       genes = rownames(hypoxia_reads))
 
 # Pathway IDs as names: use t2g[, 1:2] as TERM2GENE and
 # unique(t2g[, c(1, 3)]) as TERM2NAME in clusterProfiler
-t2g <- T2G_prep(dataset = dataset, category = "KEGG", term = "id")
+t2g <- T2G_prep(org_dataset = org_dataset, category = "KEGG", term = "id")
 head(t2g)
 }
 ```

@@ -11,12 +11,12 @@ example, use `"Reactome Pathways"`.
 ## Usage
 
 ``` r
-path_categories(dataset = NULL, species_id = NULL)
+path_categories(org_dataset = NULL, species_id = NULL)
 ```
 
 ## Arguments
 
-- dataset:
+- org_dataset:
 
   Character. Dataset name of the species from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
@@ -25,7 +25,7 @@ path_categories(dataset = NULL, species_id = NULL)
 - species_id:
 
   Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
-  `dataset` instead (see "Species IDs" in
+  `org_dataset` instead (see "Species IDs" in
   [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
@@ -46,13 +46,13 @@ Other pathways:
 ``` r
 if (FALSE) { # interactive() && curl::has_internet()
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # Pathway categories of Human
-categories <- path_categories(dataset = dataset)
+categories <- path_categories(org_dataset = org_dataset)
 head(categories)
 
 # The categories table has the same names and the size of each category
-head(get_table(dataset, "categories"))
+head(get_table(org_dataset, "categories"))
 }
 ```

@@ -30,7 +30,7 @@ search_species(query, name_type = "all")
 A data frame with one row per species found, or `NULL` with a message if
 none is found:
 
-- dataset:
+- org_dataset:
 
   Dataset name, used by the other pathdb functions.
 
@@ -88,9 +88,9 @@ search_species("arabidopsis thaliana")
 search_species(9606)     # Human
 search_species("7955")   # Zebrafish
 
-# Pick a row and use its dataset in the next steps
-dataset <- "hsapiens_gene_ensembl"
-# list_tables(dataset)
-# get_genes(dataset)
+# Pick a row and use its org_dataset in the next steps
+org_dataset <- "hsapiens_gene_ensembl"
+# list_tables(org_dataset)
+# get_genes(org_dataset)
 }
 ```

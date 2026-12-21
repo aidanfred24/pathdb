@@ -9,7 +9,7 @@ enrichment analysis, use
 
 ``` r
 get_pathways(
-  dataset = NULL,
+  org_dataset = NULL,
   genes = NULL,
   category = "GOBP",
   keep_genes = FALSE,
@@ -19,7 +19,7 @@ get_pathways(
 
 ## Arguments
 
-- dataset:
+- org_dataset:
 
   Character. Dataset name of the species from
   [`search_species()`](https://aidanfred24.github.io/pathdb/reference/search_species.md),
@@ -46,7 +46,7 @@ get_pathways(
 - species_id:
 
   Deprecated. Species ID of pathdb 0.1.0, e.g. `96` for Human; use
-  `dataset` instead (see "Species IDs" in
+  `org_dataset` instead (see "Species IDs" in
   [pathdb-deprecated](https://aidanfred24.github.io/pathdb/reference/pathdb-deprecated.md)).
 
 ## Value
@@ -97,19 +97,19 @@ Other pathways:
 ``` r
 if (FALSE) { # interactive() && curl::has_internet()
 # Dataset name of Human, from search_species("Human")
-dataset <- "hsapiens_gene_ensembl"
+org_dataset <- "hsapiens_gene_ensembl"
 
 # GO Biological Process pathways of the genes in hypoxia_reads
-path_info <- get_pathways(dataset = dataset,
+path_info <- get_pathways(org_dataset = org_dataset,
                           genes = rownames(hypoxia_reads),
                           category = "GOBP")
 head(path_info)
 
 # All KEGG pathways of Human
-kegg <- get_pathways(dataset = dataset, category = "KEGG")
+kegg <- get_pathways(org_dataset = org_dataset, category = "KEGG")
 
 # Which of these genes is in which KEGG pathway?
-get_pathways(dataset = dataset,
+get_pathways(org_dataset = org_dataset,
              genes = c("TP53", "BRCA1", "EGFR"),
              category = "KEGG", keep_genes = TRUE)
 }

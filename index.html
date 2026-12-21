@@ -15,8 +15,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Comprehensive Database for Pathway Enrichment Analysis">
-<meta name="description" content="Provides access to the bioinformatics database of South Dakota State University for pathway analysis of over 15,000 species: gene annotations, gene ID mappings, and pathway gene sets from Gene Ontology and many other pathway databases. See Ge et al. (2018) &lt;doi:10.1186/s12859-018-2486-6&gt; and Ge et al. (2020) &lt;doi:10.1093/bioinformatics/btz931&gt;.">
-<meta property="og:description" content="Provides access to the bioinformatics database of South Dakota State University for pathway analysis of over 15,000 species: gene annotations, gene ID mappings, and pathway gene sets from Gene Ontology and many other pathway databases. See Ge et al. (2018) &lt;doi:10.1186/s12859-018-2486-6&gt; and Ge et al. (2020) &lt;doi:10.1093/bioinformatics/btz931&gt;.">
+<meta name="description" content="Provides access to the bioinformatics database of the iDEP and ShinyGO web applications for pathway analysis of over 15,000 species: gene annotations, gene ID mappings, and pathway gene sets from Gene Ontology and many other pathway databases. See Ge et al. (2018) &lt;doi:10.1186/s12859-018-2486-6&gt; and Ge et al. (2020) &lt;doi:10.1093/bioinformatics/btz931&gt;.">
+<meta property="og:description" content="Provides access to the bioinformatics database of the iDEP and ShinyGO web applications for pathway analysis of over 15,000 species: gene annotations, gene ID mappings, and pathway gene sets from Gene Ontology and many other pathway databases. See Ge et al. (2018) &lt;doi:10.1186/s12859-018-2486-6&gt; and Ge et al. (2020) &lt;doi:10.1093/bioinformatics/btz931&gt;.">
 <meta property="og:image" content="https://aidanfred24.github.io/pathdb/logo.png">
 </head>
 <body>
@@ -64,7 +64,7 @@
 <a class="anchor" aria-label="anchor" href="#pathdb-"></a>
 </h1>
 </div>
-<p><strong>pathdb</strong> is an R package designed to facilitate access to the South Dakota State University (SDSU) bioinformatics database used in <a href="https://bioinformatics.sdstate.edu/idep/" class="external-link">iDEP</a> and <a href="https://bioinformatics.sdstate.edu/go/" class="external-link">ShinyGO</a>, and to perform essential data preparation tasks for gene expression analysis.</p>
+<p><strong>pathdb</strong> is an R package designed to facilitate access to the bioinformatics database of <a href="https://bioinformatics.sdstate.edu/idep/" class="external-link">iDEP</a> and <a href="https://bioinformatics.sdstate.edu/go/" class="external-link">ShinyGO</a>, and to perform essential data preparation tasks for gene expression analysis.</p>
 <p>It allows users to seamlessly retrieve species-specific gene and pathway information and process RNA-Seq data for downstream analysis using standard Bioconductor workflows.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -102,13 +102,13 @@
 <span></span>
 <span><span class="co"># 1. Check if your species is supported and get its dataset name</span></span>
 <span><span class="fu"><a href="reference/search_species.html">search_species</a></span><span class="op">(</span><span class="st">"Human"</span><span class="op">)</span></span>
-<span><span class="va">dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span>   <span class="co"># Dataset for Human from Ensembl</span></span>
+<span><span class="va">org_dataset</span> <span class="op">&lt;-</span> <span class="st">"hsapiens_gene_ensembl"</span>   <span class="co"># Dataset for Human from Ensembl</span></span>
 <span></span>
 <span><span class="co"># 2. Standardize gene IDs in your expression data</span></span>
 <span><span class="va">clean_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/convert_id.html">convert_id</a></span><span class="op">(</span></span>
 <span>  genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">hypoxia_reads</span><span class="op">)</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">hypoxia_reads</span>,</span>
-<span>  dataset <span class="op">=</span> <span class="va">dataset</span></span>
+<span>  org_dataset <span class="op">=</span> <span class="va">org_dataset</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># 3. Process data for downstream analysis</span></span>
@@ -121,7 +121,7 @@
 <span></span>
 <span><span class="co"># 4. Retrieve pathways for your genes of interest</span></span>
 <span><span class="va">pathways</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_pathways.html">get_pathways</a></span><span class="op">(</span></span>
-<span>  dataset <span class="op">=</span> <span class="va">dataset</span>,</span>
+<span>  org_dataset <span class="op">=</span> <span class="va">org_dataset</span>,</span>
 <span>  genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">processed_data</span><span class="op">)</span>,</span>
 <span>  category <span class="op">=</span> <span class="st">"GOBP"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -183,9 +183,10 @@
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Aidan Frederick <br><small class="roles"> Author, maintainer </small>   </li>
-<li>Jianli Qi <br><small class="roles"> Author </small>   </li>
+<li>Aidan Frederick <br><small class="roles"> Author </small>   </li>
+<li>Jianli Qi <br><small class="roles"> Author, maintainer </small>   </li>
 <li>Xijin Ge <br><small class="roles"> Funder </small>   </li>
+<li><a href="authors.html">More about authors...</a></li>
 </ul>
 </div>
 

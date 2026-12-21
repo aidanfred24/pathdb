@@ -6,7 +6,7 @@ Replace missing values (see missing_value).
 Round the counts to whole numbers.
 Remove genes with low counts: a gene is kept if its counts per
 million (CPM) are at least min_cpm in at least n_min_samples
-samples.
+samples. A message tells how many genes are kept and removed.
 If rescale = TRUE and some counts exceed 2 billion, divide all
 counts by a common factor.
 Sort the genes from most to least variable (standard deviation).
@@ -18,7 +18,7 @@ Replace missing values (see missing_value).
 Round the counts to whole numbers.
 Remove genes with low counts: a gene is kept if its counts per
 million (CPM) are at least min_cpm in at least n_min_samples
-samples.
+samples. A message tells how many genes are kept and removed.
 If rescale = TRUE and some counts exceed 2 billion, divide all
 counts by a common factor.
 Sort the genes from most to least variable (standard deviation).
@@ -68,7 +68,7 @@ for example with DESeq2. The steps are:</p><ol><li><p>If <code>data</code> has o
 <li><p>Round the counts to whole numbers.</p></li>
 <li><p>Remove genes with low counts: a gene is kept if its counts per
 million (CPM) are at least <code>min_cpm</code> in at least <code>n_min_samples</code>
-samples.</p></li>
+samples. A message tells how many genes are kept and removed.</p></li>
 <li><p>If <code>rescale = TRUE</code> and some counts exceed 2 billion, divide all
 counts by a common factor.</p></li>
 <li><p>Sort the genes from most to least variable (standard deviation).</p></li>
@@ -150,6 +150,7 @@ whole analysis of a data frame.</p>
 <span class="r-in"><span>                       missing_value <span class="op">=</span> <span class="st">"geneMedian"</span>,</span></span>
 <span class="r-in"><span>                       min_cpm <span class="op">=</span> <span class="fl">0.5</span>,</span></span>
 <span class="r-in"><span>                       n_min_samples <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 13,108 of 35,238 genes kept (at least 0.5 counts per million in at least 2 samples); 22,130 genes removed for low counts.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 13108     4</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span></span></span>
